@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 272" width="100%" role="img" aria-labelledby="sirep-title sirep-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 256" width="100%" role="img" aria-labelledby="sirep-title sirep-desc">
   <title id="sirep-title">Proyecto destacado: SIREP</title>
   <desc id="sirep-desc">Tarjeta editorial de SIREP: aplicación web Full Stack para digitalización e ingesta automatizada de reportes técnicos con bot de Telegram.</desc>
 
   <style>
     :root {
-      --bg-canvas: #141311;
-      --bg-surface: #1C1A17;
-      --bg-elevated: #24211D;
-      --bg-hover: #2C2823;
-      --border-subtle: #2E2A25;
-      --border-strong: #423C35;
-      --text-primary: #ECE8E1;
-      --text-secondary: #ABA49A;
-      --text-muted: #8B847B;
-      --accent-primary: #D4724E;
-      --accent-hover: #E08664;
-      --accent-foreground: #141311;
-      --status-success: #6F9E7B;
-      --status-warning: #C99B52;
-      --status-error: #C4635E;
+      --bg-canvas: transparent;
+      --bg-surface: rgba(255, 255, 255, 0.035);
+      --bg-elevated: rgba(255, 255, 255, 0.065);
+      --bg-hover: rgba(255, 255, 255, 0.095);
+      --bg-recessed: rgba(0, 0, 0, 0.18);
+      --border-subtle: rgba(205, 217, 229, 0.14);
+      --border-strong: rgba(205, 217, 229, 0.24);
+      --text-primary: #E6EDF3;
+      --text-secondary: #9EAAB7;
+      --text-muted: #8B95A1;
+      --accent-primary: #E27D5F;
+      --accent-hover: #EB9378;
+      --accent-foreground: #14171A;
+      --status-success: #57AB5A;
+      --status-warning: #C69026;
+      --status-error: #D46A6A;
     }
 
     .font-sans {
@@ -35,6 +36,7 @@
     .bg-surface { fill: var(--bg-surface); }
     .bg-elevated { fill: var(--bg-elevated); }
     .bg-hover { fill: var(--bg-hover); }
+    .bg-recessed { fill: var(--bg-recessed); }
     .fill-accent { fill: var(--accent-primary); }
     .fill-success { fill: var(--status-success); }
     .fill-muted { fill: var(--text-muted); }
@@ -62,45 +64,46 @@
     }
   </style>
 
-  <!-- Surface Card -->
-  <rect x="1" y="1" width="418" height="270" rx="10" class="bg-surface stroke-subtle" stroke-width="1" />
+  <!-- Transparent margin + Translucent Surface Card -->
+  <rect x="0" y="0" width="414" height="256" class="bg-canvas" />
+  <rect x="1" y="1" width="412" height="254" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
 
   <!-- Top Row -->
-  <text x="22" y="30" class="font-mono text-accent" font-size="11.5" font-weight="700">01</text>
-  <text x="44" y="30" class="font-sans text-muted" font-size="12" font-weight="500">Full Stack · Tiempo real</text>
-  <line x1="22" y1="42" x2="398" y2="42" class="stroke-subtle" stroke-width="1" />
+  <text x="20" y="27" class="font-mono text-accent" font-size="11.5" font-weight="700">03.1</text>
+  <text x="54" y="27" class="font-sans text-muted" font-size="12" font-weight="500">Full Stack · Tiempo real</text>
+  <line x1="20" y1="38" x2="394" y2="38" class="stroke-subtle" stroke-width="1" />
 
   <!-- Title + Matte 3D Isometric Mini-Pipeline -->
-  <text x="22" y="76" class="font-sans heading-tight text-primary" font-size="24" font-weight="700">SIREP</text>
-  <text x="22" y="96" class="font-sans text-secondary" font-size="12.5" font-weight="500">Ingesta y reportes en tiempo real</text>
+  <text x="20" y="70" class="font-sans heading-tight text-primary" font-size="24" font-weight="700">SIREP</text>
+  <text x="20" y="90" class="font-sans text-secondary" font-size="12.5" font-weight="500">Ingesta y reportes en tiempo real</text>
 
-  <g transform="translate(340, 74)">
+  <g transform="translate(336, 68)">
     <path d="M -36 8 L 0 -6 L 36 8" fill="none" class="stroke-strong" stroke-width="1.4" />
     <path class="beam stroke-accent" d="M -36 8 L 0 -6 L 36 8" fill="none" stroke-width="1.4" stroke-linecap="round" />
     <g class="iso-1" transform="translate(-36, 7)">
       <polygon points="0,-7 10,-2.5 0,2 -10,-2.5" class="bg-hover stroke-strong" stroke-width="1" />
       <polygon points="-10,-2.5 0,2 0,10 -10,5.5" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="10,-2.5 0,2 0,10 10,5.5" class="bg-canvas stroke-strong" stroke-width="1" />
+      <polygon points="10,-2.5 0,2 0,10 10,5.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
     <g class="iso-2" transform="translate(0, -9)">
       <polygon points="0,-9 12,-3.5 0,2 -12,-3.5" class="fill-accent stroke-strong" stroke-width="1" />
       <polygon points="-12,-3.5 0,2 0,12 -12,6.5" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="12,-3.5 0,2 0,12 12,6.5" class="bg-canvas stroke-strong" stroke-width="1" />
+      <polygon points="12,-3.5 0,2 0,12 12,6.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
     <g class="iso-3" transform="translate(36, 7)">
       <polygon points="0,-7 10,-2.5 0,2 -10,-2.5" class="bg-hover stroke-strong" stroke-width="1" />
       <polygon points="-10,-2.5 0,2 0,10 -10,5.5" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="10,-2.5 0,2 0,10 10,5.5" class="bg-canvas stroke-strong" stroke-width="1" />
+      <polygon points="10,-2.5 0,2 0,10 10,5.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
   </g>
 
   <!-- Description -->
-  <text x="22" y="124" class="font-sans text-secondary" font-size="13">Aplicación web Full Stack para digitalización e</text>
-  <text x="22" y="143" class="font-sans text-secondary" font-size="13">ingesta automatizada de reportes técnicos, con</text>
-  <text x="22" y="162" class="font-sans text-secondary" font-size="13">procesamiento en vivo y módulo bot en Telegram.</text>
+  <text x="20" y="116" class="font-sans text-secondary" font-size="13">Aplicación web Full Stack para digitalización e</text>
+  <text x="20" y="135" class="font-sans text-secondary" font-size="13">ingesta automatizada de reportes técnicos, con</text>
+  <text x="20" y="154" class="font-sans text-secondary" font-size="13">procesamiento en vivo y módulo bot en Telegram.</text>
 
   <!-- Tech Tags -->
-  <g transform="translate(22, 182)">
+  <g transform="translate(20, 172)">
     <rect width="68" height="24" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
     <text x="34" y="16" text-anchor="middle" class="font-sans text-secondary" font-size="11.5" font-weight="500">Next.js</text>
 
@@ -115,8 +118,8 @@
   </g>
 
   <!-- Footer CTA Row -->
-  <line x1="22" y1="222" x2="398" y2="222" class="stroke-subtle" stroke-width="1" />
-  <text x="22" y="248" class="font-mono text-muted" font-size="11.5">ZLUCK4270/SIREP</text>
-  <rect x="268" y="232" width="130" height="26" rx="5" class="fill-accent" />
-  <text x="333" y="249" text-anchor="middle" class="font-sans text-on-accent" font-size="11.5" font-weight="700">Ver repositorio →</text>
+  <line x1="20" y1="210" x2="394" y2="210" class="stroke-subtle" stroke-width="1" />
+  <text x="20" y="236" class="font-mono text-muted" font-size="11.5">ZLUCK4270/SIREP</text>
+  <rect x="264" y="220" width="130" height="26" rx="5" class="fill-accent" />
+  <text x="329" y="237" text-anchor="middle" class="font-sans text-on-accent" font-size="11.5" font-weight="700">Ver repositorio →</text>
 </svg>

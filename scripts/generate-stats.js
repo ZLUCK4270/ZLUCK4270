@@ -9,7 +9,7 @@ const OUTPUT_PATH = resolve(__dirname, '..', 'assets', 'stats.svg');
 
 const USERNAME_RE = /^[a-zA-Z0-9-]{1,39}$/;
 const REQUEST_TIMEOUT_MS = 15_000;
-const BAR_TRACK_WIDTH = 344;
+const BAR_TRACK_WIDTH = 364;
 
 /**
  * Validates a GitHub username against GitHub handle rules.
@@ -271,22 +271,22 @@ export function renderStatsSvg(stats) {
   const safeSource = escapeXml(stats.source ?? 'GitHub API');
 
   const kpis = [
-    { label: 'Repos públicos', value: formatMetric(stats.publicRepos), x: 24, y: 60, accent: true },
-    { label: 'Estrellas', value: formatMetric(stats.totalStars), x: 222, y: 60, accent: false },
-    { label: escapeXml(stats.thirdMetricLabel ?? 'Total Forks'), value: formatMetric(stats.thirdMetricValue), x: 24, y: 162, accent: false },
-    { label: 'Seguidores', value: formatMetric(stats.followers), x: 222, y: 162, accent: false },
+    { label: 'Repos públicos', value: formatMetric(stats.publicRepos), x: 8, y: 46, accent: true },
+    { label: 'Estrellas', value: formatMetric(stats.totalStars), x: 216, y: 46, accent: false },
+    { label: escapeXml(stats.thirdMetricLabel ?? 'Total Forks'), value: formatMetric(stats.thirdMetricValue), x: 8, y: 146, accent: false },
+    { label: 'Seguidores', value: formatMetric(stats.followers), x: 216, y: 146, accent: false },
   ];
 
   const kpiCards = kpis
     .map(
       (kpi, idx) => `  <g transform="translate(${kpi.x}, ${kpi.y})">
-    <rect width="186" height="90" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
-    <text x="16" y="30" class="font-sans text-secondary" font-size="12" font-weight="500">${kpi.label}</text>
-    <text x="16" y="69" class="font-mono text-primary" font-size="28" font-weight="700">${escapeXml(kpi.value)}</text>
-    <g class="mini-cube-${idx + 1}" transform="translate(160, 26)">
+    <rect width="196" height="88" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="16" y="29" class="font-sans text-secondary" font-size="12" font-weight="500">${kpi.label}</text>
+    <text x="16" y="67" class="font-mono text-primary" font-size="28" font-weight="700">${escapeXml(kpi.value)}</text>
+    <g class="mini-cube-${idx + 1}" transform="translate(170, 25)">
       <polygon points="0,-5 6,-2 0,1 -6,-2" class="${kpi.accent ? 'fill-accent' : 'bg-hover'} stroke-strong" stroke-width="1" />
       <polygon points="-6,-2 0,1 0,7 -6,4" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="6,-2 0,1 0,7 6,4" class="bg-canvas stroke-strong" stroke-width="1" />
+      <polygon points="6,-2 0,1 0,7 6,4" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
   </g>`,
     )
@@ -297,7 +297,7 @@ export function renderStatsSvg(stats) {
     languages.length > 0
       ? languages
           .map((lang, idx) => {
-            const y = 46 + idx * 29;
+            const y = 44 + idx * 28;
             const pct = Number.isFinite(lang.percent) ? Math.max(0, Math.min(100, lang.percent)) : 0;
             const fillWidth = Math.max(6, Math.round((pct / 100) * BAR_TRACK_WIDTH));
             const rank = Math.max(1, Math.min(5, Number(lang.rank) || idx + 1));
@@ -305,14 +305,14 @@ export function renderStatsSvg(stats) {
       <circle cx="5" cy="7" r="3.2" class="lang-rank-${rank}" />
       <text x="16" y="10.5" class="font-sans text-primary" font-size="12" font-weight="600">${escapeXml(lang.name)}</text>
       <text x="${BAR_TRACK_WIDTH}" y="10.5" text-anchor="end" class="font-mono ${rank === 1 ? 'text-accent' : 'text-secondary'}" font-size="11" font-weight="600">${pct.toFixed(1)}%</text>
-      <rect x="0" y="15" width="${BAR_TRACK_WIDTH}" height="6" rx="3" class="bg-canvas stroke-subtle" stroke-width="0.8" />
+      <rect x="0" y="15" width="${BAR_TRACK_WIDTH}" height="6" rx="3" class="bg-recessed stroke-subtle" stroke-width="0.8" />
       <g transform="translate(0, 15)">
         <rect class="bar-fill bar-${idx + 1} lang-rank-${rank}" x="0" y="0" width="${fillWidth}" height="6" rx="3" />
       </g>
     </g>`;
           })
           .join('\n')
-      : `    <text x="192" y="120" text-anchor="middle" class="font-sans text-muted" font-size="12">Sin datos de lenguajes públicos</text>`;
+      : `    <text x="202" y="114" text-anchor="middle" class="font-sans text-muted" font-size="12">Sin datos de lenguajes públicos</text>`;
 
   const css = renderTokenCss(`
     @keyframes cubeRest {
@@ -356,39 +356,39 @@ export function renderStatsSvg(stats) {
     }
   `);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 315" width="100%" role="img" aria-labelledby="stats-title stats-desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 278" width="100%" role="img" aria-labelledby="stats-title stats-desc">
   <title id="stats-title">Actividad en GitHub de @${safeUser}</title>
-  <desc id="stats-desc">Métricas editoriales con repositorios públicos, estrellas, actividad, seguidores y distribución de lenguajes.</desc>
+  <desc id="stats-desc">Métricas transparentes integradas con repositorios públicos, estrellas, actividad, seguidores y distribución de lenguajes.</desc>
 
   ${css}
 
-  <!-- Base Canvas -->
-  <rect x="1" y="1" width="838" height="313" rx="10" class="bg-canvas stroke-subtle" stroke-width="1" />
+  <!-- Transparent Canvas -->
+  <rect x="0" y="0" width="840" height="278" class="bg-canvas" />
 
   <!-- Editorial Header -->
-  <text x="26" y="33" class="font-mono text-accent" font-size="12" font-weight="700">04</text>
-  <text x="50" y="33" class="font-sans heading-tight text-primary" font-size="16" font-weight="700">Actividad en GitHub</text>
-  <rect x="658" y="17" width="158" height="22" rx="4" class="bg-surface stroke-subtle" stroke-width="1" />
-  <circle class="status-dot fill-success" cx="672" cy="28" r="3" />
-  <text x="683" y="31.5" class="font-sans text-secondary" font-size="11" font-weight="500">Auto-sync · Node.js</text>
-  <line x1="24" y1="46" x2="816" y2="46" class="stroke-subtle" stroke-width="1" />
+  <text x="8" y="22" class="font-mono text-accent" font-size="12" font-weight="700">04</text>
+  <text x="32" y="22" class="font-sans heading-tight text-primary" font-size="16" font-weight="700">Actividad en GitHub</text>
+  <rect x="674" y="6" width="158" height="22" rx="4" class="bg-surface stroke-subtle" stroke-width="1" />
+  <circle class="status-dot fill-success" cx="688" cy="17" r="3" />
+  <text x="699" y="20.5" class="font-sans text-secondary" font-size="11" font-weight="500">Auto-sync · Node.js</text>
+  <line x1="8" y1="32" x2="832" y2="32" class="stroke-subtle" stroke-width="1" />
 
   <!-- Left 2x2 KPI Tiles -->
 ${kpiCards}
 
   <!-- Right Top Languages Card -->
-  <g transform="translate(432, 60)">
-    <rect width="384" height="194" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
-    <text x="20" y="25" class="font-sans heading-tight text-primary" font-size="13.5" font-weight="700">Top lenguajes</text>
-    <text x="364" y="25" text-anchor="end" class="font-sans text-muted" font-size="11.5">Distribución</text>
-    <line x1="20" y1="35" x2="364" y2="35" class="stroke-subtle" stroke-width="1" />
+  <g transform="translate(428, 46)">
+    <rect width="404" height="188" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="20" y="24" class="font-sans heading-tight text-primary" font-size="13.5" font-weight="700">Top lenguajes</text>
+    <text x="384" y="24" text-anchor="end" class="font-sans text-muted" font-size="11.5">Distribución</text>
+    <line x1="20" y1="34" x2="384" y2="34" class="stroke-subtle" stroke-width="1" />
 ${langRows}
   </g>
 
   <!-- Bottom Metadata Strip -->
-  <line x1="24" y1="270" x2="816" y2="270" class="stroke-subtle" stroke-width="1" />
-  <text x="24" y="293" class="font-mono text-muted" font-size="11">Fuente: ${safeSource} · @${safeUser}</text>
-  <text x="816" y="293" text-anchor="end" class="font-mono text-secondary" font-size="11">Actualizado: ${safeDate}</text>
+  <line x1="8" y1="250" x2="832" y2="250" class="stroke-subtle" stroke-width="1" />
+  <text x="8" y="269" class="font-mono text-muted" font-size="11">Fuente: ${safeSource} · @${safeUser}</text>
+  <text x="832" y="269" text-anchor="end" class="font-mono text-secondary" font-size="11">Actualizado: ${safeDate}</text>
 </svg>
 `;
 }

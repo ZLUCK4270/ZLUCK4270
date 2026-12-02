@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="100%" role="img" aria-labelledby="stack-title stack-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 326" width="100%" role="img" aria-labelledby="stack-title stack-desc">
   <title id="stack-title">Stack técnico — Luciano Acuña</title>
-  <desc id="stack-desc">Ecosistema tecnológico organizado en Lenguajes, Frontend &amp; UI, Backend &amp; Datos y Herramientas &amp; Cloud.</desc>
+  <desc id="stack-desc">Ecosistema tecnológico transparente organizado en Lenguajes, Frontend &amp; UI, Backend &amp; Datos y Herramientas &amp; Cloud.</desc>
 
   <style>
     :root {
-      --bg-canvas: #141311;
-      --bg-surface: #1C1A17;
-      --bg-elevated: #24211D;
-      --bg-hover: #2C2823;
-      --border-subtle: #2E2A25;
-      --border-strong: #423C35;
-      --text-primary: #ECE8E1;
-      --text-secondary: #ABA49A;
-      --text-muted: #8B847B;
-      --accent-primary: #D4724E;
-      --accent-hover: #E08664;
-      --accent-foreground: #141311;
-      --status-success: #6F9E7B;
-      --status-warning: #C99B52;
-      --status-error: #C4635E;
+      --bg-canvas: transparent;
+      --bg-surface: rgba(255, 255, 255, 0.035);
+      --bg-elevated: rgba(255, 255, 255, 0.065);
+      --bg-hover: rgba(255, 255, 255, 0.095);
+      --bg-recessed: rgba(0, 0, 0, 0.18);
+      --border-subtle: rgba(205, 217, 229, 0.14);
+      --border-strong: rgba(205, 217, 229, 0.24);
+      --text-primary: #E6EDF3;
+      --text-secondary: #9EAAB7;
+      --text-muted: #8B95A1;
+      --accent-primary: #E27D5F;
+      --accent-hover: #EB9378;
+      --accent-foreground: #14171A;
+      --status-success: #57AB5A;
+      --status-warning: #C69026;
+      --status-error: #D46A6A;
     }
 
     .font-sans {
@@ -35,6 +36,7 @@
     .bg-surface { fill: var(--bg-surface); }
     .bg-elevated { fill: var(--bg-elevated); }
     .bg-hover { fill: var(--bg-hover); }
+    .bg-recessed { fill: var(--bg-recessed); }
     .fill-accent { fill: var(--accent-primary); }
     .fill-success { fill: var(--status-success); }
     .fill-muted { fill: var(--text-muted); }
@@ -65,35 +67,35 @@
     }
   </style>
 
-  <!-- Base Canvas -->
-  <rect x="1" y="1" width="838" height="366" rx="10" class="bg-canvas stroke-subtle" stroke-width="1" />
+  <!-- Transparent Canvas -->
+  <rect x="0" y="0" width="840" height="326" class="bg-canvas" />
 
   <!-- Editorial Header -->
-  <text x="26" y="33" class="font-mono text-accent" font-size="12" font-weight="700">02</text>
-  <text x="50" y="33" class="font-sans heading-tight text-primary" font-size="16" font-weight="700">Stack técnico</text>
-  <text x="814" y="33" text-anchor="end" class="font-mono text-muted" font-size="11.5">21 tecnologías</text>
-  <line x1="24" y1="46" x2="816" y2="46" class="stroke-subtle" stroke-width="1" />
+  <text x="8" y="22" class="font-mono text-accent" font-size="12" font-weight="700">02</text>
+  <text x="32" y="22" class="font-sans heading-tight text-primary" font-size="16" font-weight="700">Stack técnico</text>
+  <text x="832" y="22" text-anchor="end" class="font-mono text-muted" font-size="11.5">21 tecnologías</text>
+  <line x1="8" y1="32" x2="832" y2="32" class="stroke-subtle" stroke-width="1" />
 
-  <!-- Subtle Structural Drafting Axes & Isometric Junction -->
+  <!-- Subtle Structural Axes & Isometric Junction -->
   <g fill="none" stroke-width="1">
-    <path d="M 410 126 H 430 M 410 278 H 430 M 217 192 V 210 M 623 192 V 210" class="stroke-subtle" />
-    <path class="signal-line stroke-accent" d="M 410 126 H 430 M 410 278 H 430 M 217 192 V 210 M 623 192 V 210" stroke-opacity="0.7" />
+    <path d="M 412 110 H 428 M 412 256 H 428 M 210 174 V 190 M 630 174 V 190" class="stroke-subtle" />
+    <path class="signal-line stroke-accent" d="M 412 110 H 428 M 412 256 H 428 M 210 174 V 190 M 630 174 V 190" stroke-opacity="0.7" />
   </g>
-  <g transform="translate(420, 201)">
+  <g transform="translate(420, 182)">
     <g class="hub">
       <polygon points="0,-9 11,-3.5 0,2 -11,-3.5" class="fill-accent stroke-strong" stroke-width="1" />
       <polygon points="-11,-3.5 0,2 0,10 -11,4.5" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="11,-3.5 0,2 0,10 11,4.5" class="bg-surface stroke-strong" stroke-width="1" />
+      <polygon points="11,-3.5 0,2 0,10 11,4.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
   </g>
 
   <!-- Panel 1: Lenguajes -->
-  <g transform="translate(24, 60)">
-    <rect width="386" height="132" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
-    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Lenguajes</text>
-    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">04</text>
-    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
-    <g transform="translate(16, 54)">
+  <g transform="translate(8, 46)">
+    <rect width="404" height="128" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="26" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Lenguajes</text>
+    <text x="386" y="26" text-anchor="end" class="font-mono text-muted" font-size="11">04</text>
+    <line x1="16" y1="38" x2="388" y2="38" class="stroke-subtle" stroke-width="1" />
+    <g transform="translate(16, 52)">
       <rect x="0" y="0" width="98" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
       <text x="49" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">TypeScript</text>
       <rect x="106" y="0" width="98" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
@@ -106,12 +108,12 @@
   </g>
 
   <!-- Panel 2: Frontend & UI -->
-  <g transform="translate(430, 60)">
-    <rect width="386" height="132" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
-    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Frontend &amp; UI</text>
-    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">05</text>
-    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
-    <g transform="translate(16, 54)">
+  <g transform="translate(428, 46)">
+    <rect width="404" height="128" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="26" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Frontend &amp; UI</text>
+    <text x="386" y="26" text-anchor="end" class="font-mono text-muted" font-size="11">05</text>
+    <line x1="16" y1="38" x2="388" y2="38" class="stroke-subtle" stroke-width="1" />
+    <g transform="translate(16, 52)">
       <rect x="0" y="0" width="74" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
       <text x="37" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">React</text>
       <rect x="82" y="0" width="82" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
@@ -126,12 +128,12 @@
   </g>
 
   <!-- Panel 3: Backend & Datos -->
-  <g transform="translate(24, 210)">
-    <rect width="386" height="136" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
-    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Backend &amp; Datos</text>
-    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">07</text>
-    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
-    <g transform="translate(16, 54)">
+  <g transform="translate(8, 190)">
+    <rect width="404" height="132" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="26" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Backend &amp; Datos</text>
+    <text x="386" y="26" text-anchor="end" class="font-mono text-muted" font-size="11">07</text>
+    <line x1="16" y1="38" x2="388" y2="38" class="stroke-subtle" stroke-width="1" />
+    <g transform="translate(16, 52)">
       <rect x="0" y="0" width="82" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
       <text x="41" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Node.js</text>
       <rect x="90" y="0" width="80" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
@@ -150,12 +152,12 @@
   </g>
 
   <!-- Panel 4: Herramientas & Cloud -->
-  <g transform="translate(430, 210)">
-    <rect width="386" height="136" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
-    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Herramientas &amp; Cloud</text>
-    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">05</text>
-    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
-    <g transform="translate(16, 54)">
+  <g transform="translate(428, 190)">
+    <rect width="404" height="132" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="26" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Herramientas &amp; Cloud</text>
+    <text x="386" y="26" text-anchor="end" class="font-mono text-muted" font-size="11">05</text>
+    <line x1="16" y1="38" x2="388" y2="38" class="stroke-subtle" stroke-width="1" />
+    <g transform="translate(16, 52)">
       <rect x="0" y="0" width="80" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
       <text x="40" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Docker</text>
       <rect x="88" y="0" width="56" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />

@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 272" width="100%" role="img" aria-labelledby="rag-title rag-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 256" width="100%" role="img" aria-labelledby="rag-title rag-desc">
   <title id="rag-title">Proyecto destacado: RAG-V2</title>
   <desc id="rag-desc">Tarjeta editorial de RAG-V2: motor de búsqueda visual multimodal sobre bases vectoriales.</desc>
 
   <style>
     :root {
-      --bg-canvas: #141311;
-      --bg-surface: #1C1A17;
-      --bg-elevated: #24211D;
-      --bg-hover: #2C2823;
-      --border-subtle: #2E2A25;
-      --border-strong: #423C35;
-      --text-primary: #ECE8E1;
-      --text-secondary: #ABA49A;
-      --text-muted: #8B847B;
-      --accent-primary: #D4724E;
-      --accent-hover: #E08664;
-      --accent-foreground: #141311;
-      --status-success: #6F9E7B;
-      --status-warning: #C99B52;
-      --status-error: #C4635E;
+      --bg-canvas: transparent;
+      --bg-surface: rgba(255, 255, 255, 0.035);
+      --bg-elevated: rgba(255, 255, 255, 0.065);
+      --bg-hover: rgba(255, 255, 255, 0.095);
+      --bg-recessed: rgba(0, 0, 0, 0.18);
+      --border-subtle: rgba(205, 217, 229, 0.14);
+      --border-strong: rgba(205, 217, 229, 0.24);
+      --text-primary: #E6EDF3;
+      --text-secondary: #9EAAB7;
+      --text-muted: #8B95A1;
+      --accent-primary: #E27D5F;
+      --accent-hover: #EB9378;
+      --accent-foreground: #14171A;
+      --status-success: #57AB5A;
+      --status-warning: #C69026;
+      --status-error: #D46A6A;
     }
 
     .font-sans {
@@ -35,6 +36,7 @@
     .bg-surface { fill: var(--bg-surface); }
     .bg-elevated { fill: var(--bg-elevated); }
     .bg-hover { fill: var(--bg-hover); }
+    .bg-recessed { fill: var(--bg-recessed); }
     .fill-accent { fill: var(--accent-primary); }
     .fill-success { fill: var(--status-success); }
     .fill-muted { fill: var(--text-muted); }
@@ -61,40 +63,41 @@
     }
   </style>
 
-  <!-- Surface Card -->
-  <rect x="1" y="1" width="418" height="270" rx="10" class="bg-surface stroke-subtle" stroke-width="1" />
+  <!-- Transparent margin + Translucent Surface Card -->
+  <rect x="0" y="0" width="414" height="256" class="bg-canvas" />
+  <rect x="1" y="1" width="412" height="254" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
 
   <!-- Top Row -->
-  <text x="22" y="30" class="font-mono text-accent" font-size="11.5" font-weight="700">02</text>
-  <text x="44" y="30" class="font-sans text-muted" font-size="12" font-weight="500">IA · Base vectorial</text>
-  <line x1="22" y1="42" x2="398" y2="42" class="stroke-subtle" stroke-width="1" />
+  <text x="20" y="27" class="font-mono text-accent" font-size="11.5" font-weight="700">03.2</text>
+  <text x="54" y="27" class="font-sans text-muted" font-size="12" font-weight="500">IA · Base vectorial</text>
+  <line x1="20" y1="38" x2="394" y2="38" class="stroke-subtle" stroke-width="1" />
 
   <!-- Title + Matte 3D Isometric Stacked Prisms -->
-  <text x="22" y="76" class="font-sans heading-tight text-primary" font-size="24" font-weight="700">RAG-V2</text>
-  <text x="22" y="96" class="font-sans text-secondary" font-size="12.5" font-weight="500">Búsqueda visual multimodal</text>
+  <text x="20" y="70" class="font-sans heading-tight text-primary" font-size="24" font-weight="700">RAG-V2</text>
+  <text x="20" y="90" class="font-sans text-secondary" font-size="12.5" font-weight="500">Búsqueda visual multimodal</text>
 
-  <g transform="translate(342, 74)">
+  <g transform="translate(338, 68)">
     <polygon points="0,-14 34,2 0,18 -34,2" class="bg-elevated stroke-subtle" stroke-width="1" />
     <g class="crys-b" transform="translate(-14, 2)">
       <polygon points="0,-8 11,-2.5 0,3 -11,-2.5" class="bg-hover stroke-strong" stroke-width="1" />
       <polygon points="-11,-2.5 0,3 0,12 -11,6.5" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="11,-2.5 0,3 0,12 11,6.5" class="bg-canvas stroke-strong" stroke-width="1" />
+      <polygon points="11,-2.5 0,3 0,12 11,6.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
     <g class="crys-a" transform="translate(12, -9)">
       <polygon points="0,-10 13,-3.5 0,3 -13,-3.5" class="fill-accent stroke-strong" stroke-width="1" />
       <polygon points="-13,-3.5 0,3 0,15 -13,8.5" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="13,-3.5 0,3 0,15 13,8.5" class="bg-canvas stroke-strong" stroke-width="1" />
+      <polygon points="13,-3.5 0,3 0,15 13,8.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
     <circle class="node fill-accent" cx="12" cy="-22" r="2.5" />
   </g>
 
   <!-- Description -->
-  <text x="22" y="124" class="font-sans text-secondary" font-size="13">Motor de búsqueda visual multimodal impulsado</text>
-  <text x="22" y="143" class="font-sans text-secondary" font-size="13">por embeddings de visión por computadora para</text>
-  <text x="22" y="162" class="font-sans text-secondary" font-size="13">recuperación semántica sobre bases vectoriales.</text>
+  <text x="20" y="116" class="font-sans text-secondary" font-size="13">Motor de búsqueda visual multimodal impulsado</text>
+  <text x="20" y="135" class="font-sans text-secondary" font-size="13">por embeddings de visión por computadora para</text>
+  <text x="20" y="154" class="font-sans text-secondary" font-size="13">recuperación semántica sobre bases vectoriales.</text>
 
   <!-- Tech Tags -->
-  <g transform="translate(22, 182)">
+  <g transform="translate(20, 172)">
     <rect width="62" height="24" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
     <text x="31" y="16" text-anchor="middle" class="font-sans text-secondary" font-size="11.5" font-weight="500">Python</text>
 
@@ -112,8 +115,8 @@
   </g>
 
   <!-- Footer CTA Row -->
-  <line x1="22" y1="222" x2="398" y2="222" class="stroke-subtle" stroke-width="1" />
-  <text x="22" y="248" class="font-mono text-muted" font-size="11.5">ZLUCK4270/RAG-V2</text>
-  <rect x="268" y="232" width="130" height="26" rx="5" class="fill-accent" />
-  <text x="333" y="249" text-anchor="middle" class="font-sans text-on-accent" font-size="11.5" font-weight="700">Ver repositorio →</text>
+  <line x1="20" y1="210" x2="394" y2="210" class="stroke-subtle" stroke-width="1" />
+  <text x="20" y="236" class="font-mono text-muted" font-size="11.5">ZLUCK4270/RAG-V2</text>
+  <rect x="264" y="220" width="130" height="26" rx="5" class="fill-accent" />
+  <text x="329" y="237" text-anchor="middle" class="font-sans text-on-accent" font-size="11.5" font-weight="700">Ver repositorio →</text>
 </svg>

@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 128" width="100%" role="img" aria-labelledby="footer-title footer-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 94" width="100%" role="img" aria-labelledby="footer-title footer-desc">
   <title id="footer-title">Pie de perfil — Luciano Acuña (@ZLUCK4270)</title>
-  <desc id="footer-desc">Colofón editorial con disponibilidad para colaborar en ingeniería de software, IA aplicada y hackathons.</desc>
+  <desc id="footer-desc">Colofón editorial transparente con disponibilidad para colaborar en ingeniería de software, IA aplicada y hackathons.</desc>
 
   <style>
     :root {
-      --bg-canvas: #141311;
-      --bg-surface: #1C1A17;
-      --bg-elevated: #24211D;
-      --bg-hover: #2C2823;
-      --border-subtle: #2E2A25;
-      --border-strong: #423C35;
-      --text-primary: #ECE8E1;
-      --text-secondary: #ABA49A;
-      --text-muted: #8B847B;
-      --accent-primary: #D4724E;
-      --accent-hover: #E08664;
-      --accent-foreground: #141311;
-      --status-success: #6F9E7B;
-      --status-warning: #C99B52;
-      --status-error: #C4635E;
+      --bg-canvas: transparent;
+      --bg-surface: rgba(255, 255, 255, 0.035);
+      --bg-elevated: rgba(255, 255, 255, 0.065);
+      --bg-hover: rgba(255, 255, 255, 0.095);
+      --bg-recessed: rgba(0, 0, 0, 0.18);
+      --border-subtle: rgba(205, 217, 229, 0.14);
+      --border-strong: rgba(205, 217, 229, 0.24);
+      --text-primary: #E6EDF3;
+      --text-secondary: #9EAAB7;
+      --text-muted: #8B95A1;
+      --accent-primary: #E27D5F;
+      --accent-hover: #EB9378;
+      --accent-foreground: #14171A;
+      --status-success: #57AB5A;
+      --status-warning: #C69026;
+      --status-error: #D46A6A;
     }
 
     .font-sans {
@@ -35,6 +36,7 @@
     .bg-surface { fill: var(--bg-surface); }
     .bg-elevated { fill: var(--bg-elevated); }
     .bg-hover { fill: var(--bg-hover); }
+    .bg-recessed { fill: var(--bg-recessed); }
     .fill-accent { fill: var(--accent-primary); }
     .fill-success { fill: var(--status-success); }
     .fill-muted { fill: var(--text-muted); }
@@ -66,26 +68,26 @@
     }
   </style>
 
-  <rect x="1" y="1" width="838" height="126" rx="10" class="bg-canvas stroke-subtle" stroke-width="1" />
-  <line x1="120" y1="24" x2="720" y2="24" class="stroke-subtle" stroke-width="1" />
-  <line class="accent-rule stroke-accent" x1="380" y1="24" x2="460" y2="24" stroke-width="2" stroke-linecap="round" />
+  <rect x="0" y="0" width="840" height="94" class="bg-canvas" />
+  <line x1="8" y1="14" x2="832" y2="14" class="stroke-subtle" stroke-width="1" />
+  <line class="accent-rule stroke-accent" x1="380" y1="14" x2="460" y2="14" stroke-width="2" stroke-linecap="round" />
 
-  <g transform="translate(56, 66)">
+  <g transform="translate(40, 52)">
     <g class="cube-l">
-      <polygon points="0,-9 12,-3 0,3 -12,-3" class="fill-accent stroke-strong" stroke-width="1" />
-      <polygon points="-12,-3 0,3 0,13 -12,7" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="12,-3 0,3 0,13 12,7" class="bg-surface stroke-strong" stroke-width="1" />
+      <polygon points="0,-8 11,-2.5 0,3 -11,-2.5" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon points="-11,-2.5 0,3 0,12 -11,6.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="11,-2.5 0,3 0,12 11,6.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
   </g>
 
-  <g transform="translate(784, 66)">
+  <g transform="translate(800, 52)">
     <g class="cube-r">
-      <polygon points="0,-9 12,-3 0,3 -12,-3" class="fill-accent stroke-strong" stroke-width="1" />
-      <polygon points="-12,-3 0,3 0,13 -12,7" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon points="12,-3 0,3 0,13 12,7" class="bg-surface stroke-strong" stroke-width="1" />
+      <polygon points="0,-8 11,-2.5 0,3 -11,-2.5" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon points="-11,-2.5 0,3 0,12 -11,6.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="11,-2.5 0,3 0,12 11,6.5" class="bg-recessed stroke-strong" stroke-width="1" />
     </g>
   </g>
 
-  <text x="420" y="62" text-anchor="middle" class="font-sans text-primary" font-size="14.5" font-weight="500">Abierto a colaborar en proyectos de ingeniería de software, Inteligencia Artificial aplicada y hackathons.</text>
-  <text x="420" y="94" text-anchor="middle" class="font-sans text-muted" font-size="12">Luciano Acuña · <tspan class="font-mono text-secondary">@ZLUCK4270</tspan> · Lima, Perú</text>
+  <text x="420" y="50" text-anchor="middle" class="font-sans text-primary" font-size="14" font-weight="500">Abierto a colaborar en proyectos de ingeniería de software, Inteligencia Artificial aplicada y hackathons.</text>
+  <text x="420" y="78" text-anchor="middle" class="font-sans text-muted" font-size="12">Luciano Acuña · <tspan class="font-mono text-secondary">@ZLUCK4270</tspan> · Lima, Perú</text>
 </svg>

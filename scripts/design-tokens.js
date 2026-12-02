@@ -1,23 +1,24 @@
 /**
- * Single source of truth for the "Obsidiana Cálida & Terracota Editorial" palette.
- * All SVG generators and templates consume CSS custom properties from this module.
+ * Single source of truth for the GitHub-native transparent editorial palette.
+ * Designed to blend seamlessly over GitHub Dark Dimmed (#22272E) and Dark Default (#0D1117).
  */
 export const TOKENS = Object.freeze({
-  bgCanvas: '#141311',
-  bgSurface: '#1C1A17',
-  bgElevated: '#24211D',
-  bgHover: '#2C2823',
-  borderSubtle: '#2E2A25',
-  borderStrong: '#423C35',
-  textPrimary: '#ECE8E1',
-  textSecondary: '#ABA49A',
-  textMuted: '#8B847B',
-  accentPrimary: '#D4724E',
-  accentHover: '#E08664',
-  accentForeground: '#141311',
-  statusSuccess: '#6F9E7B',
-  statusWarning: '#C99B52',
-  statusError: '#C4635E',
+  bgCanvas: 'transparent',
+  bgSurface: 'rgba(255, 255, 255, 0.035)',
+  bgElevated: 'rgba(255, 255, 255, 0.065)',
+  bgHover: 'rgba(255, 255, 255, 0.095)',
+  bgRecessed: 'rgba(0, 0, 0, 0.18)',
+  borderSubtle: 'rgba(205, 217, 229, 0.14)',
+  borderStrong: 'rgba(205, 217, 229, 0.24)',
+  textPrimary: '#E6EDF3',
+  textSecondary: '#9EAAB7',
+  textMuted: '#8B95A1',
+  accentPrimary: '#E27D5F',
+  accentHover: '#EB9378',
+  accentForeground: '#14171A',
+  statusSuccess: '#57AB5A',
+  statusWarning: '#C69026',
+  statusError: '#D46A6A',
 });
 
 /**
@@ -33,6 +34,7 @@ export function renderTokenCss(extraCss = '') {
       --bg-surface: ${TOKENS.bgSurface};
       --bg-elevated: ${TOKENS.bgElevated};
       --bg-hover: ${TOKENS.bgHover};
+      --bg-recessed: ${TOKENS.bgRecessed};
       --border-subtle: ${TOKENS.borderSubtle};
       --border-strong: ${TOKENS.borderStrong};
       --text-primary: ${TOKENS.textPrimary};
@@ -60,6 +62,7 @@ export function renderTokenCss(extraCss = '') {
     .bg-surface { fill: var(--bg-surface); }
     .bg-elevated { fill: var(--bg-elevated); }
     .bg-hover { fill: var(--bg-hover); }
+    .bg-recessed { fill: var(--bg-recessed); }
     .fill-accent { fill: var(--accent-primary); }
     .fill-success { fill: var(--status-success); }
     .fill-muted { fill: var(--text-muted); }
