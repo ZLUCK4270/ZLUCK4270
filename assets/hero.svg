@@ -1,113 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="100%" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">Luciano Acuña (@ZLUCK4270) — Ingeniería de Software e IA | Full Stack Developer</title>
-  <desc id="hero-desc">Banner Cyber-Tech animado con ondas, partículas, bordes luminosos y consola con texto en efecto typing para el perfil de GitHub de Luciano Acuña.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="100%" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Luciano Acuña (@ZLUCK4270) — Ingeniería de Software e IA</title>
+  <desc id="hero-desc">Cabecera editorial en modo oscuro cálido con escultura isométrica mate y consola de enfoque profesional.</desc>
 
   <defs>
-    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117" />
-      <stop offset="55%" stop-color="#0C1B2E" />
-      <stop offset="100%" stop-color="#0F2942" />
-    </linearGradient>
-
-    <radialGradient id="coreGlow" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.18" />
-      <stop offset="60%" stop-color="#0F2942" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
-    </radialGradient>
-
-    <linearGradient id="borderTrace" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.15" />
-      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.15" />
-    </linearGradient>
-
-    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.65" />
-      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#0F2942" stop-opacity="0.65" />
-    </linearGradient>
-
-    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.14" />
-      <stop offset="50%" stop-color="#0F2942" stop-opacity="0.82" />
-      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.14" />
-    </linearGradient>
-
-    <pattern id="cyberGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00D4FF" stroke-width="0.6" stroke-opacity="0.08" />
+    <pattern id="draftGrid" width="44" height="25.4" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 44 12.7 L 22 25.4 L 0 12.7 Z" fill="none" class="stroke-subtle" stroke-width="0.6" stroke-opacity="0.45" />
     </pattern>
-
-    <filter id="cyanSoftGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3.2" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
-    <clipPath id="cardClip">
-      <rect x="2" y="2" width="836" height="296" rx="18" />
+    <clipPath id="heroClip">
+      <rect x="1" y="1" width="838" height="308" rx="10" />
     </clipPath>
-
     <clipPath id="typeClip1">
-      <rect class="clip-r1" x="148" y="198" width="540" height="30" />
+      <rect class="clip-r1" x="92" y="221" width="408" height="28" />
     </clipPath>
     <clipPath id="typeClip2">
-      <rect class="clip-r2" x="148" y="198" width="540" height="30" />
+      <rect class="clip-r2" x="92" y="221" width="408" height="28" />
     </clipPath>
     <clipPath id="typeClip3">
-      <rect class="clip-r3" x="148" y="198" width="540" height="30" />
+      <rect class="clip-r3" x="92" y="221" width="408" height="28" />
     </clipPath>
   </defs>
 
   <style>
-    .font-ui {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    :root {
+      --bg-canvas: #141311;
+      --bg-surface: #1C1A17;
+      --bg-elevated: #24211D;
+      --bg-hover: #2C2823;
+      --border-subtle: #2E2A25;
+      --border-strong: #423C35;
+      --text-primary: #ECE8E1;
+      --text-secondary: #ABA49A;
+      --text-muted: #8B847B;
+      --accent-primary: #D4724E;
+      --accent-hover: #E08664;
+      --accent-foreground: #141311;
+      --status-success: #6F9E7B;
+      --status-warning: #C99B52;
+      --status-error: #C4635E;
+    }
+
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     }
     .font-mono {
-      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    .heading-tight {
+      letter-spacing: -0.02em;
     }
 
-    @keyframes borderTravel {
-      0% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: -2256; }
-    }
+    .bg-canvas { fill: var(--bg-canvas); }
+    .bg-surface { fill: var(--bg-surface); }
+    .bg-elevated { fill: var(--bg-elevated); }
+    .bg-hover { fill: var(--bg-hover); }
+    .fill-accent { fill: var(--accent-primary); }
+    .fill-success { fill: var(--status-success); }
+    .fill-muted { fill: var(--text-muted); }
 
-    @keyframes waveShiftA {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(-90px); }
-    }
+    .stroke-subtle { stroke: var(--border-subtle); }
+    .stroke-strong { stroke: var(--border-strong); }
+    .stroke-accent { stroke: var(--accent-primary); }
 
-    @keyframes waveShiftB {
-      0%, 100% { transform: translateX(-70px); }
-      50% { transform: translateX(10px); }
-    }
+    .text-primary { fill: var(--text-primary); }
+    .text-secondary { fill: var(--text-secondary); }
+    .text-muted { fill: var(--text-muted); }
+    .text-accent { fill: var(--accent-primary); }
+    .text-on-accent { fill: var(--accent-foreground); }
 
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); opacity: 0.35; }
-      50% { transform: translateY(-10px); opacity: 0.9; }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
-
-    @keyframes floatAlt {
-      0%, 100% { transform: translateY(0px); opacity: 0.25; }
-      50% { transform: translateY(8px); opacity: 0.8; }
+    @keyframes floatMid {
+      0%, 100% { transform: translateY(-3px); }
+      50% { transform: translateY(5px); }
     }
-
-    @keyframes pulseDot {
+    @keyframes axisFlow {
+      0% { stroke-dashoffset: 120; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes calmPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+      50% { opacity: 0.45; }
     }
-
     @keyframes cursorBlink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
-    }
-
-    @keyframes scanLine {
-      0% { transform: translateX(-220px); opacity: 0; }
-      20% { opacity: 0.9; }
-      80% { opacity: 0.9; }
-      100% { transform: translateX(840px); opacity: 0; }
     }
 
     @keyframes line1Show {
@@ -127,48 +105,36 @@
     }
 
     @keyframes reveal1 {
-      0% { transform: translateX(-540px); }
+      0% { transform: translateX(-408px); }
       14%, 33.33% { transform: translateX(0px); }
       100% { transform: translateX(0px); }
     }
     @keyframes reveal2 {
-      0%, 33.33% { transform: translateX(-540px); }
+      0%, 33.33% { transform: translateX(-408px); }
       48%, 66.66% { transform: translateX(0px); }
       100% { transform: translateX(0px); }
     }
     @keyframes reveal3 {
-      0%, 66.66% { transform: translateX(-540px); }
+      0%, 66.66% { transform: translateX(-408px); }
       81%, 100% { transform: translateX(0px); }
     }
 
-    .border-runner {
-      stroke-dasharray: 240 2016;
-      animation: borderTravel 8s linear infinite;
-    }
-    .wave-a {
-      animation: waveShiftA 9s ease-in-out infinite;
-    }
-    .wave-b {
-      animation: waveShiftB 12s ease-in-out infinite;
-    }
-    .p-a { animation: floatSlow 4.5s ease-in-out infinite; }
-    .p-b { animation: floatAlt 5.5s ease-in-out infinite 0.8s; }
-    .p-c { animation: floatSlow 6.2s ease-in-out infinite 1.4s; }
-    .p-d { animation: floatAlt 4.8s ease-in-out infinite 2.1s; }
-    .pulse { animation: pulseDot 2s ease-in-out infinite; }
-    .cursor { animation: cursorBlink 0.9s step-end infinite; }
-    .scanner { animation: scanLine 5.5s ease-in-out infinite; }
+    .iso-main { animation: floatSlow 5.6s ease-in-out infinite; }
+    .iso-left { animation: floatMid 6.2s ease-in-out infinite; }
+    .iso-right { animation: floatSlow 5.8s ease-in-out infinite 1.2s; }
+    .axis-dash { stroke-dasharray: 8 16; animation: axisFlow 4.2s linear infinite; }
+    .status-dot { animation: calmPulse 3.2s ease-in-out infinite; }
+    .cursor { animation: cursorBlink 1s step-end infinite; }
 
     .t-line-1 { animation: line1Show 12s linear infinite; }
     .t-line-2 { animation: line2Show 12s linear infinite; opacity: 0; }
     .t-line-3 { animation: line3Show 12s linear infinite; opacity: 0; }
-
     .clip-r1 { animation: reveal1 12s steps(44, end) infinite; }
     .clip-r2 { animation: reveal2 12s steps(40, end) infinite; }
     .clip-r3 { animation: reveal3 12s steps(48, end) infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .border-runner, .wave-a, .wave-b, .p-a, .p-b, .p-c, .p-d, .pulse, .cursor, .scanner,
+      .iso-main, .iso-left, .iso-right, .axis-dash, .status-dot, .cursor,
       .t-line-1, .t-line-2, .t-line-3, .clip-r1, .clip-r2, .clip-r3 {
         animation: none !important;
       }
@@ -178,75 +144,71 @@
     }
   </style>
 
-  <!-- Main Surface & Clipped Background Layers -->
-  <g clip-path="url(#cardClip)">
-    <rect x="2" y="2" width="836" height="296" rx="18" fill="url(#heroBg)" />
-    <rect x="2" y="2" width="836" height="296" fill="url(#cyberGrid)" />
-    <rect x="2" y="2" width="836" height="296" fill="url(#coreGlow)" />
-
-    <!-- Animated Cyber Waves -->
-    <path class="wave-a" d="M 0 245 C 160 220, 310 272, 470 242 C 630 212, 780 265, 960 236 L 960 310 L 0 310 Z" fill="url(#waveGrad1)" />
-    <path class="wave-b" d="M 0 258 C 190 282, 340 230, 520 262 C 680 288, 820 236, 980 260 L 980 310 L 0 310 Z" fill="url(#waveGrad2)" />
-
-    <!-- Top Light Sweep -->
-    <rect class="scanner" x="0" y="2" width="220" height="2" fill="url(#borderTrace)" />
-
-    <!-- Floating Ambient Particles -->
-    <g fill="#00D4FF" filter="url(#cyanSoftGlow)">
-      <circle class="p-a" cx="76" cy="86" r="2.2" />
-      <circle class="p-b" cx="138" cy="142" r="1.6" />
-      <circle class="p-c" cx="718" cy="82" r="2.4" />
-      <circle class="p-d" cx="772" cy="148" r="1.8" />
-      <circle class="p-a" cx="655" cy="54" r="1.4" />
-      <circle class="p-b" cx="212" cy="64" r="1.5" />
-      <circle class="p-c" cx="792" cy="212" r="2" />
-      <circle class="p-d" cx="54" cy="204" r="1.8" />
-    </g>
+  <!-- Base Canvas & Subtle Drafting Lattice -->
+  <g clip-path="url(#heroClip)">
+    <rect x="1" y="1" width="838" height="308" rx="10" class="bg-canvas" />
+    <rect x="1" y="1" width="838" height="308" fill="url(#draftGrid)" />
   </g>
+  <rect x="1" y="1" width="838" height="308" rx="10" fill="none" class="stroke-subtle" stroke-width="1" />
 
-  <!-- Static + Animated Border -->
-  <rect x="2" y="2" width="836" height="296" rx="18" fill="none" stroke="#0F2942" stroke-width="1.5" />
-  <rect class="border-runner" x="2" y="2" width="836" height="296" rx="18" fill="none" stroke="#00D4FF" stroke-width="1.8" stroke-linecap="round" filter="url(#cyanSoftGlow)" />
-
-  <!-- Corner HUD Brackets -->
-  <path d="M 22 14 L 14 14 L 14 26 M 818 14 L 826 14 L 826 26 M 14 274 L 14 286 L 22 286 M 826 274 L 826 286 L 818 286" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.7" stroke-linecap="round" />
-
-  <!-- Top Telemetry Bar -->
+  <!-- Editorial Left Column -->
   <g>
-    <rect x="36" y="24" width="272" height="26" rx="13" fill="#0D1117" fill-opacity="0.75" stroke="#0F2942" stroke-width="1" />
-    <circle class="pulse" cx="52" cy="37" r="4" fill="#3FB950" />
-    <text x="64" y="41" class="font-mono" font-size="11" font-weight="600" fill="#8B949E" letter-spacing="0.8">SYSTEM.ONLINE // LIMA, PE · SENATI</text>
+    <rect x="44" y="30" width="214" height="26" rx="4" class="bg-surface stroke-subtle" stroke-width="1" />
+    <circle class="status-dot fill-success" cx="59" cy="43" r="3.5" />
+    <text x="72" y="47" class="font-sans text-secondary" font-size="12" font-weight="500">Lima, Perú · SENATI</text>
 
-    <rect x="652" y="24" width="152" height="26" rx="13" fill="#0F2942" fill-opacity="0.75" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="1" />
-    <text x="728" y="41" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="#00D4FF" letter-spacing="1">[ AI · FULL STACK ]</text>
-  </g>
+    <text x="44" y="122" class="font-sans heading-tight text-primary" font-size="46" font-weight="700">Luciano Acuña</text>
+    <text x="44" y="156" font-size="16">
+      <tspan class="font-mono text-accent" font-weight="600">@ZLUCK4270</tspan>
+      <tspan class="font-sans text-secondary" font-weight="500"> · Ingeniería de Software e IA</tspan>
+    </text>
+    <text x="44" y="180" class="font-sans text-muted" font-size="14" font-weight="400">Full Stack Developer &amp; AI Systems Builder</text>
 
-  <!-- Main Identity -->
-  <text x="420" y="118" text-anchor="middle" class="font-ui" font-size="48" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5" filter="url(#cyanSoftGlow)">Luciano Acuña</text>
-  <text x="420" y="152" text-anchor="middle" class="font-ui" font-size="16" font-weight="500" fill="#8B949E">
-    <tspan fill="#00D4FF" font-weight="700">@ZLUCK4270</tspan>
-    <tspan fill="#8B949E">  ·  Ingeniería de Software e IA | Full Stack Developer</tspan>
-  </text>
-
-  <!-- Subtle Divider -->
-  <line x1="250" y1="172" x2="590" y2="172" stroke="#00D4FF" stroke-opacity="0.28" stroke-width="1" />
-
-  <!-- Terminal Typing Pill -->
-  <g>
-    <rect x="92" y="188" width="656" height="46" rx="11" fill="#0A1018" fill-opacity="0.9" stroke="#00D4FF" stroke-opacity="0.42" stroke-width="1.2" />
-    <rect x="106" y="201" width="28" height="20" rx="5" fill="#0F2942" />
-    <text x="120" y="215" text-anchor="middle" class="font-mono" font-size="12" font-weight="700" fill="#00D4FF">&gt;_</text>
+    <!-- Focus Console Strip -->
+    <rect x="44" y="212" width="484" height="44" rx="6" class="bg-surface stroke-subtle" stroke-width="1" />
+    <rect x="56" y="224" width="26" height="20" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="69" y="238" text-anchor="middle" class="font-mono text-accent" font-size="11.5" font-weight="700">&gt;_</text>
 
     <g class="t-line-1" clip-path="url(#typeClip1)">
-      <text x="148" y="216" class="font-mono" font-size="14.5" font-weight="600" fill="#FFFFFF">Ingeniería de Software con Inteligencia Artificial</text>
+      <text x="92" y="239" class="font-mono text-primary" font-size="13" font-weight="500">Ingeniería de Software con Inteligencia Artificial</text>
     </g>
     <g class="t-line-2" clip-path="url(#typeClip2)">
-      <text x="148" y="216" class="font-mono" font-size="14.5" font-weight="600" fill="#FFFFFF">Desarrollador Full Stack &amp; Analista de Datos</text>
+      <text x="92" y="239" class="font-mono text-primary" font-size="13" font-weight="500">Desarrollador Full Stack &amp; Analista de Datos</text>
     </g>
     <g class="t-line-3" clip-path="url(#typeClip3)">
-      <text x="148" y="216" class="font-mono" font-size="14.5" font-weight="600" fill="#FFFFFF">Construyendo arquitecturas escalables y sistemas RAG</text>
+      <text x="92" y="239" class="font-mono text-primary" font-size="13" font-weight="500">Construyendo arquitecturas escalables y sistemas RAG</text>
     </g>
 
-    <rect class="cursor" x="720" y="202" width="9" height="18" rx="2" fill="#00D4FF" />
+    <rect class="cursor fill-accent" x="507" y="225" width="7" height="18" rx="1.5" />
+  </g>
+
+  <!-- Right Column: Matte Architectural Isometric Sculpture -->
+  <g transform="translate(678, 174)">
+    <polygon points="0,-60 124,0 0,60 -124,0" class="bg-surface stroke-subtle" stroke-width="1" />
+    <path d="M -72 10 L 0 -24 L 72 -8" fill="none" class="stroke-strong" stroke-width="1.2" />
+    <path class="axis-dash stroke-accent" d="M -72 10 L 0 -24 L 72 -8" fill="none" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Center Focal Block (Single Terracotta Top Facet) -->
+    <g class="iso-main" transform="translate(0, -32)">
+      <polygon points="0,-42 42,-21 0,0 -42,-21" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon points="-42,-21 0,0 0,50 -42,29" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="42,-21 0,0 0,50 42,29" class="bg-surface stroke-strong" stroke-width="1" />
+      <line x1="-26" y1="2" x2="-10" y2="10" class="stroke-strong" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-26" y1="11" x2="-14" y2="17" class="stroke-strong" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Left Matte Satellite Block -->
+    <g class="iso-left" transform="translate(-72, 6)">
+      <polygon points="0,-22 24,-10 0,2 -24,-10" class="bg-hover stroke-strong" stroke-width="1" />
+      <polygon points="-24,-10 0,2 0,26 -24,14" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="24,-10 0,2 0,26 24,14" class="bg-surface stroke-strong" stroke-width="1" />
+    </g>
+
+    <!-- Right Matte Satellite Block -->
+    <g class="iso-right" transform="translate(72, -10)">
+      <polygon points="0,-22 24,-10 0,2 -24,-10" class="bg-hover stroke-strong" stroke-width="1" />
+      <polygon points="-24,-10 0,2 0,26 -24,14" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="24,-10 0,2 0,26 24,14" class="bg-surface stroke-strong" stroke-width="1" />
+    </g>
   </g>
 </svg>

@@ -1,143 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 315" width="100%" role="img" aria-labelledby="about-title about-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 318" width="100%" role="img" aria-labelledby="about-title about-desc">
   <title id="about-title">Sobre mí — Luciano Acuña</title>
-  <desc id="about-desc">Bento grid Cyber-Tech de 4 tarjetas con formación, desarrollo Full Stack, IA y datos, e impacto práctico.</desc>
-
-  <defs>
-    <linearGradient id="bentoBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#0B1929" />
-    </linearGradient>
-
-    <linearGradient id="cardSurface" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0.92" />
-    </linearGradient>
-
-    <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0" />
-    </linearGradient>
-  </defs>
+  <desc id="about-desc">Cuadrícula editorial de cuatro tarjetas con formación, desarrollo Full Stack, IA y datos, e impacto práctico.</desc>
 
   <style>
-    .font-ui {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    :root {
+      --bg-canvas: #141311;
+      --bg-surface: #1C1A17;
+      --bg-elevated: #24211D;
+      --bg-hover: #2C2823;
+      --border-subtle: #2E2A25;
+      --border-strong: #423C35;
+      --text-primary: #ECE8E1;
+      --text-secondary: #ABA49A;
+      --text-muted: #8B847B;
+      --accent-primary: #D4724E;
+      --accent-hover: #E08664;
+      --accent-foreground: #141311;
+      --status-success: #6F9E7B;
+      --status-warning: #C99B52;
+      --status-error: #C4635E;
+    }
+
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     }
     .font-mono {
-      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    .heading-tight {
+      letter-spacing: -0.02em;
     }
 
-    @keyframes borderPulse {
-      0%, 100% { stroke-opacity: 0.32; }
-      50% { stroke-opacity: 0.78; }
-    }
+    .bg-canvas { fill: var(--bg-canvas); }
+    .bg-surface { fill: var(--bg-surface); }
+    .bg-elevated { fill: var(--bg-elevated); }
+    .bg-hover { fill: var(--bg-hover); }
+    .fill-accent { fill: var(--accent-primary); }
+    .fill-success { fill: var(--status-success); }
+    .fill-muted { fill: var(--text-muted); }
 
-    @keyframes nodeBlink {
+    .stroke-subtle { stroke: var(--border-subtle); }
+    .stroke-strong { stroke: var(--border-strong); }
+    .stroke-accent { stroke: var(--accent-primary); }
+
+    .text-primary { fill: var(--text-primary); }
+    .text-secondary { fill: var(--text-secondary); }
+    .text-muted { fill: var(--text-muted); }
+    .text-accent { fill: var(--accent-primary); }
+    .text-on-accent { fill: var(--accent-foreground); }
+
+    @keyframes floatRestrained {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes nodeBreath {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+      50% { opacity: 0.45; }
     }
-
-    @keyframes beamDrift {
-      0%, 100% { transform: translateX(-16px); opacity: 0.45; }
-      50% { transform: translateX(16px); opacity: 0.95; }
-    }
-
-    .card-edge-1 { animation: borderPulse 4.2s ease-in-out infinite; }
-    .card-edge-2 { animation: borderPulse 4.2s ease-in-out infinite 1.0s; }
-    .card-edge-3 { animation: borderPulse 4.2s ease-in-out infinite 2.0s; }
-    .card-edge-4 { animation: borderPulse 4.2s ease-in-out infinite 3.0s; }
-    .led { animation: nodeBlink 2.2s ease-in-out infinite; }
-    .beam { animation: beamDrift 5s ease-in-out infinite; }
+    .iso-a { animation: floatRestrained 5.2s ease-in-out infinite; }
+    .iso-b { animation: floatRestrained 5.2s ease-in-out infinite 1.3s; }
+    .iso-c { animation: floatRestrained 5.2s ease-in-out infinite 2.6s; }
+    .iso-d { animation: floatRestrained 5.2s ease-in-out infinite 3.9s; }
+    .pulse { animation: nodeBreath 3.4s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .card-edge-1, .card-edge-2, .card-edge-3, .card-edge-4, .led, .beam {
-        animation: none !important;
-      }
+      .iso-a, .iso-b, .iso-c, .iso-d, .pulse { animation: none !important; }
     }
   </style>
 
-  <!-- Container -->
-  <rect x="2" y="2" width="836" height="311" rx="16" fill="url(#bentoBg)" stroke="#0F2942" stroke-width="1.5" />
+  <!-- Base Canvas -->
+  <rect x="1" y="1" width="838" height="316" rx="10" class="bg-canvas stroke-subtle" stroke-width="1" />
 
-  <!-- Section HUD Header -->
-  <g>
-    <circle class="led" cx="30" cy="28" r="4" fill="#00D4FF" />
-    <text x="44" y="32" class="font-mono" font-size="12" font-weight="700" fill="#00D4FF" letter-spacing="1.2">// 01 · SOBRE MÍ</text>
-    <text x="812" y="32" text-anchor="end" class="font-mono" font-size="11" fill="#8B949E">PERFIL TÉCNICO · LIMA, PE</text>
-    <line x1="24" y1="45" x2="816" y2="45" stroke="#0F2942" stroke-width="1" />
-  </g>
+  <!-- Editorial Section Header -->
+  <text x="26" y="33" class="font-mono text-accent" font-size="12" font-weight="700">01</text>
+  <text x="50" y="33" class="font-sans heading-tight text-primary" font-size="16" font-weight="700">Sobre mí</text>
+  <text x="814" y="33" text-anchor="end" class="font-sans text-muted" font-size="12">Perfil técnico · Lima, Perú</text>
+  <line x1="24" y1="46" x2="816" y2="46" class="stroke-subtle" stroke-width="1" />
 
   <!-- Card 1: Formación -->
   <g transform="translate(24, 60)">
-    <rect width="386" height="110" rx="12" fill="url(#cardSurface)" />
-    <rect class="card-edge-1" width="386" height="110" rx="12" fill="none" stroke="#00D4FF" stroke-width="1.2" />
-    <rect class="beam" x="64" y="0" width="258" height="1.5" fill="url(#topAccent)" />
-
-    <rect x="16" y="16" width="34" height="34" rx="8" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.5" stroke-width="1" />
-    <path d="M 33 24 L 44 29.5 L 33 35 L 22 29.5 Z M 26 32.5 V 38 C 26 39.5 29 41 33 41 C 37 41 40 39.5 40 38 V 32.5" fill="none" stroke="#00D4FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-
-    <text x="62" y="30" class="font-ui" font-size="15" font-weight="700" fill="#FFFFFF">Formación</text>
-    <rect x="302" y="18" width="68" height="20" rx="10" fill="#0D1117" stroke="#0F2942" stroke-width="1" />
-    <text x="336" y="31.5" text-anchor="middle" class="font-mono" font-size="10" font-weight="700" fill="#00D4FF">SENATI</text>
-
-    <text x="16" y="69" class="font-ui" font-size="13" fill="#8B949E">Estudiante de Ingeniería de Software con</text>
-    <text x="16" y="89" class="font-ui" font-size="13" fill="#8B949E">Inteligencia Artificial en <tspan fill="#FFFFFF" font-weight="600">SENATI</tspan>, desde Lima, Perú.</text>
+    <rect width="386" height="112" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <g transform="translate(34, 34)">
+      <polygon points="0,-9 13,-2.5 0,4 -13,-2.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <g class="iso-a" transform="translate(0, -5)">
+        <polygon points="0,-9 13,-2.5 0,4 -13,-2.5" class="fill-accent stroke-strong" stroke-width="1" />
+        <polygon points="-13,-2.5 0,4 0,12 -13,5.5" class="bg-elevated stroke-strong" stroke-width="1" />
+        <polygon points="13,-2.5 0,4 0,12 13,5.5" class="bg-hover stroke-strong" stroke-width="1" />
+      </g>
+    </g>
+    <text x="60" y="32" class="font-sans heading-tight text-primary" font-size="15" font-weight="700">Formación</text>
+    <rect x="304" y="18" width="66" height="20" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="337" y="31.5" text-anchor="middle" class="font-mono text-secondary" font-size="10.5" font-weight="600">SENATI</text>
+    <text x="18" y="70" class="font-sans text-secondary" font-size="13">Estudiante de Ingeniería de Software con</text>
+    <text x="18" y="90" class="font-sans text-secondary" font-size="13">Inteligencia Artificial en <tspan class="text-primary" font-weight="600">SENATI</tspan>, desde Lima, Perú.</text>
   </g>
 
   <!-- Card 2: Desarrollo Full Stack -->
   <g transform="translate(430, 60)">
-    <rect width="386" height="110" rx="12" fill="url(#cardSurface)" />
-    <rect class="card-edge-2" width="386" height="110" rx="12" fill="none" stroke="#00D4FF" stroke-width="1.2" />
-    <rect class="beam" x="64" y="0" width="258" height="1.5" fill="url(#topAccent)" />
-
-    <rect x="16" y="16" width="34" height="34" rx="8" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.5" stroke-width="1" />
-    <path d="M 28 27 L 23 33 L 28 39 M 38 27 L 43 33 L 38 39 M 35 25 L 31 41" fill="none" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-
-    <text x="62" y="30" class="font-ui" font-size="15" font-weight="700" fill="#FFFFFF">Desarrollo Full Stack</text>
-    <rect x="288" y="18" width="82" height="20" rx="10" fill="#0D1117" stroke="#0F2942" stroke-width="1" />
-    <text x="329" y="31.5" text-anchor="middle" class="font-mono" font-size="10" font-weight="700" fill="#00D4FF">WEB APPS</text>
-
-    <text x="16" y="69" class="font-ui" font-size="13" fill="#8B949E">Construcción de aplicaciones web modernas y</text>
-    <text x="16" y="89" class="font-ui" font-size="13" fill="#8B949E">escalables con <tspan fill="#FFFFFF" font-weight="600">TypeScript, JavaScript y Python</tspan>.</text>
+    <rect width="386" height="112" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <g transform="translate(34, 34)">
+      <polygon points="0,0 13,5.5 0,11 -13,5.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon class="iso-b" points="0,-6 13,-0.5 0,5 -13,-0.5" class="bg-hover stroke-strong" stroke-width="1" />
+      <polygon class="iso-a" points="0,-12 13,-6.5 0,-1 -13,-6.5" class="fill-accent stroke-strong" stroke-width="1" />
+    </g>
+    <text x="60" y="32" class="font-sans heading-tight text-primary" font-size="15" font-weight="700">Desarrollo Full Stack</text>
+    <rect x="292" y="18" width="78" height="20" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="331" y="31.5" text-anchor="middle" class="font-sans text-secondary" font-size="10.5" font-weight="600">Web Apps</text>
+    <text x="18" y="70" class="font-sans text-secondary" font-size="13">Construcción de aplicaciones web modernas y</text>
+    <text x="18" y="90" class="font-sans text-secondary" font-size="13">escalables con <tspan class="text-primary" font-weight="600">TypeScript, JavaScript y Python</tspan>.</text>
   </g>
 
   <!-- Card 3: IA y Datos -->
-  <g transform="translate(24, 184)">
-    <rect width="386" height="110" rx="12" fill="url(#cardSurface)" />
-    <rect class="card-edge-3" width="386" height="110" rx="12" fill="none" stroke="#00D4FF" stroke-width="1.2" />
-    <rect class="beam" x="64" y="0" width="258" height="1.5" fill="url(#topAccent)" />
-
-    <rect x="16" y="16" width="34" height="34" rx="8" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.5" stroke-width="1" />
-    <circle cx="33" cy="33" r="3" fill="#00D4FF" />
-    <circle cx="24" cy="25" r="2" fill="#00D4FF" />
-    <circle cx="42" cy="25" r="2" fill="#00D4FF" />
-    <circle cx="24" cy="41" r="2" fill="#00D4FF" />
-    <circle cx="42" cy="41" r="2" fill="#00D4FF" />
-    <path d="M 25.5 26.5 L 31 31.5 M 40.5 26.5 L 35 31.5 M 25.5 39.5 L 31 34.5 M 40.5 39.5 L 35 34.5" stroke="#00D4FF" stroke-width="1.3" />
-
-    <text x="62" y="30" class="font-ui" font-size="15" font-weight="700" fill="#FFFFFF">IA y Datos</text>
-    <rect x="284" y="18" width="86" height="20" rx="10" fill="#0D1117" stroke="#0F2942" stroke-width="1" />
-    <text x="327" y="31.5" text-anchor="middle" class="font-mono" font-size="10" font-weight="700" fill="#00D4FF">RAG · DATA</text>
-
-    <text x="16" y="69" class="font-ui" font-size="13" fill="#8B949E">Arquitecturas con IA (<tspan fill="#FFFFFF" font-weight="600">sistemas RAG</tspan> y búsqueda</text>
-    <text x="16" y="89" class="font-ui" font-size="13" fill="#8B949E">visual multimodal), automatización y dashboards.</text>
+  <g transform="translate(24, 186)">
+    <rect width="386" height="112" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <g transform="translate(34, 34)">
+      <line x1="-10" y1="6" x2="0" y2="-4" class="stroke-strong" stroke-width="1.2" />
+      <line x1="10" y1="6" x2="0" y2="-4" class="stroke-strong" stroke-width="1.2" />
+      <g class="iso-c" transform="translate(0, -4)">
+        <polygon points="0,-8 10,-3.5 0,1 -10,-3.5" class="fill-accent stroke-strong" stroke-width="1" />
+        <polygon points="-10,-3.5 0,1 0,8 -10,3.5" class="bg-elevated stroke-strong" stroke-width="1" />
+        <polygon points="10,-3.5 0,1 0,8 10,3.5" class="bg-hover stroke-strong" stroke-width="1" />
+      </g>
+      <circle class="pulse fill-accent" cx="-10" cy="7" r="2.2" />
+      <circle class="pulse fill-accent" cx="10" cy="7" r="2.2" />
+    </g>
+    <text x="60" y="32" class="font-sans heading-tight text-primary" font-size="15" font-weight="700">IA y Datos</text>
+    <rect x="284" y="18" width="86" height="20" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="327" y="31.5" text-anchor="middle" class="font-mono text-secondary" font-size="10.5" font-weight="600">RAG · Data</text>
+    <text x="18" y="70" class="font-sans text-secondary" font-size="13">Arquitecturas con IA (<tspan class="text-primary" font-weight="600">sistemas RAG</tspan> y búsqueda</text>
+    <text x="18" y="90" class="font-sans text-secondary" font-size="13">visual multimodal), automatización y dashboards.</text>
   </g>
 
   <!-- Card 4: Impacto Práctico -->
-  <g transform="translate(430, 184)">
-    <rect width="386" height="110" rx="12" fill="url(#cardSurface)" />
-    <rect class="card-edge-4" width="386" height="110" rx="12" fill="none" stroke="#00D4FF" stroke-width="1.2" />
-    <rect class="beam" x="64" y="0" width="258" height="1.5" fill="url(#topAccent)" />
-
-    <rect x="16" y="16" width="34" height="34" rx="8" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.5" stroke-width="1" />
-    <path d="M 34 22 L 26 34 H 33 L 31 44 L 40 31 H 33 Z" fill="none" stroke="#00D4FF" stroke-width="1.6" stroke-linejoin="round" />
-
-    <text x="62" y="30" class="font-ui" font-size="15" font-weight="700" fill="#FFFFFF">Impacto Práctico</text>
-    <rect x="278" y="18" width="92" height="20" rx="10" fill="#0D1117" stroke="#0F2942" stroke-width="1" />
-    <text x="324" y="31.5" text-anchor="middle" class="font-mono" font-size="10" font-weight="700" fill="#00D4FF">END-TO-END</text>
-
-    <text x="16" y="69" class="font-ui" font-size="13" fill="#8B949E">Transformar problemas reales en productos</text>
-    <text x="16" y="89" class="font-ui" font-size="13" fill="#8B949E">funcionales, hackathons y proyectos técnicos.</text>
+  <g transform="translate(430, 186)">
+    <rect width="386" height="112" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <g transform="translate(34, 34)">
+      <g transform="translate(-8, 4)">
+        <polygon points="0,-5 7,-2 0,1 -7,-2" class="bg-hover stroke-strong" stroke-width="1" />
+        <polygon points="-7,-2 0,1 0,8 -7,5" class="bg-elevated stroke-strong" stroke-width="1" />
+        <polygon points="7,-2 0,1 0,8 7,5" class="bg-surface stroke-strong" stroke-width="1" />
+      </g>
+      <g class="iso-d" transform="translate(6, -3)">
+        <polygon points="0,-7 9,-3 0,1 -9,-3" class="fill-accent stroke-strong" stroke-width="1" />
+        <polygon points="-9,-3 0,1 0,10 -9,6" class="bg-elevated stroke-strong" stroke-width="1" />
+        <polygon points="9,-3 0,1 0,10 9,6" class="bg-hover stroke-strong" stroke-width="1" />
+      </g>
+    </g>
+    <text x="60" y="32" class="font-sans heading-tight text-primary" font-size="15" font-weight="700">Impacto Práctico</text>
+    <rect x="282" y="18" width="88" height="20" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="326" y="31.5" text-anchor="middle" class="font-sans text-secondary" font-size="10.5" font-weight="600">End-to-end</text>
+    <text x="18" y="70" class="font-sans text-secondary" font-size="13">Transformar problemas reales en productos</text>
+    <text x="18" y="90" class="font-sans text-secondary" font-size="13">funcionales, hackathons y proyectos técnicos.</text>
   </g>
 </svg>

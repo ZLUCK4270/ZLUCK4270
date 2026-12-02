@@ -1,97 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="100%" role="img" aria-labelledby="sirep-title sirep-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 272" width="100%" role="img" aria-labelledby="sirep-title sirep-desc">
   <title id="sirep-title">Proyecto destacado: SIREP</title>
-  <desc id="sirep-desc">Tarjeta Cyber-Tech animada de SIREP: aplicación web Full Stack para digitalización e ingesta automatizada de reportes técnicos con bot de Telegram.</desc>
-
-  <defs>
-    <linearGradient id="sirepBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117" />
-      <stop offset="55%" stop-color="#0C1B2E" />
-      <stop offset="100%" stop-color="#0F2942" />
-    </linearGradient>
-
-    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0" />
-    </linearGradient>
-
-    <clipPath id="sirepClip">
-      <rect x="2" y="2" width="416" height="266" rx="14" />
-    </clipPath>
-  </defs>
+  <desc id="sirep-desc">Tarjeta editorial de SIREP: aplicación web Full Stack para digitalización e ingesta automatizada de reportes técnicos con bot de Telegram.</desc>
 
   <style>
-    .font-ui {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    :root {
+      --bg-canvas: #141311;
+      --bg-surface: #1C1A17;
+      --bg-elevated: #24211D;
+      --bg-hover: #2C2823;
+      --border-subtle: #2E2A25;
+      --border-strong: #423C35;
+      --text-primary: #ECE8E1;
+      --text-secondary: #ABA49A;
+      --text-muted: #8B847B;
+      --accent-primary: #D4724E;
+      --accent-hover: #E08664;
+      --accent-foreground: #141311;
+      --status-success: #6F9E7B;
+      --status-warning: #C99B52;
+      --status-error: #C4635E;
+    }
+
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     }
     .font-mono {
-      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    .heading-tight {
+      letter-spacing: -0.02em;
     }
 
-    @keyframes topSweep {
-      0% { transform: translateX(-160px); opacity: 0; }
-      25%, 75% { opacity: 1; }
-      100% { transform: translateX(420px); opacity: 0; }
-    }
+    .bg-canvas { fill: var(--bg-canvas); }
+    .bg-surface { fill: var(--bg-surface); }
+    .bg-elevated { fill: var(--bg-elevated); }
+    .bg-hover { fill: var(--bg-hover); }
+    .fill-accent { fill: var(--accent-primary); }
+    .fill-success { fill: var(--status-success); }
+    .fill-muted { fill: var(--text-muted); }
 
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
+    .stroke-subtle { stroke: var(--border-subtle); }
+    .stroke-strong { stroke: var(--border-strong); }
+    .stroke-accent { stroke: var(--accent-primary); }
 
-    .sweep { animation: topSweep 4.8s ease-in-out infinite; }
-    .pulse { animation: pulseGlow 2.2s ease-in-out infinite; }
+    .text-primary { fill: var(--text-primary); }
+    .text-secondary { fill: var(--text-secondary); }
+    .text-muted { fill: var(--text-muted); }
+    .text-accent { fill: var(--accent-primary); }
+    .text-on-accent { fill: var(--accent-foreground); }
+
+    @keyframes flowBeam { 0% { stroke-dashoffset: 84; } 100% { stroke-dashoffset: 0; } }
+    @keyframes floatA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes floatB { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+    .beam { stroke-dasharray: 8 14; animation: flowBeam 3.2s linear infinite; }
+    .iso-1 { animation: floatA 4.8s ease-in-out infinite; }
+    .iso-2 { animation: floatB 4.8s ease-in-out infinite 0.8s; }
+    .iso-3 { animation: floatA 4.8s ease-in-out infinite 1.6s; }
 
     @media (prefers-reduced-motion: reduce) {
-      .sweep, .pulse { animation: none !important; }
+      .beam, .iso-1, .iso-2, .iso-3 { animation: none !important; }
     }
   </style>
 
-  <g clip-path="url(#sirepClip)">
-    <rect x="2" y="2" width="416" height="266" rx="14" fill="url(#sirepBg)" />
-    <rect class="sweep" x="0" y="2" width="160" height="2.2" fill="url(#sweepGrad)" />
-  </g>
+  <!-- Surface Card -->
+  <rect x="1" y="1" width="418" height="270" rx="10" class="bg-surface stroke-subtle" stroke-width="1" />
 
-  <rect x="2" y="2" width="416" height="266" rx="14" fill="none" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="1.3" />
-  <path d="M 18 10 L 10 10 L 10 22 M 402 10 L 410 10 L 410 22 M 10 248 L 10 260 L 18 260 M 410 248 L 410 260 L 402 260" fill="none" stroke="#00D4FF" stroke-width="1.6" stroke-linecap="round" />
+  <!-- Top Row -->
+  <text x="22" y="30" class="font-mono text-accent" font-size="11.5" font-weight="700">01</text>
+  <text x="44" y="30" class="font-sans text-muted" font-size="12" font-weight="500">Full Stack · Tiempo real</text>
+  <line x1="22" y1="42" x2="398" y2="42" class="stroke-subtle" stroke-width="1" />
 
-  <!-- Top Badges -->
-  <circle class="pulse" cx="26" cy="28" r="3.5" fill="#00D4FF" />
-  <text x="38" y="32" class="font-mono" font-size="10.5" font-weight="700" fill="#00D4FF" letter-spacing="1">FEATURED · 01</text>
-  <rect x="304" y="18" width="94" height="20" rx="10" fill="#0D1117" stroke="#0F2942" stroke-width="1" />
-  <text x="351" y="31.5" text-anchor="middle" class="font-mono" font-size="10" font-weight="700" fill="#8B949E">FULL STACK</text>
+  <!-- Title + Matte 3D Isometric Mini-Pipeline -->
+  <text x="22" y="76" class="font-sans heading-tight text-primary" font-size="24" font-weight="700">SIREP</text>
+  <text x="22" y="96" class="font-sans text-secondary" font-size="12.5" font-weight="500">Ingesta y reportes en tiempo real</text>
 
-  <!-- Project Icon & Title -->
-  <g transform="translate(22, 52)">
-    <rect width="40" height="40" rx="10" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.55" stroke-width="1.2" />
-    <path d="M 13 13 H 23 L 28 18 V 28 H 13 Z M 23 13 V 18 H 28 M 16 21 H 24 M 16 25 H 21" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="52" y="19" class="font-ui" font-size="22" font-weight="800" fill="#FFFFFF">SIREP</text>
-    <text x="52" y="37" class="font-mono" font-size="11" fill="#00D4FF">Ingesta &amp; Reportes en Tiempo Real</text>
+  <g transform="translate(340, 74)">
+    <path d="M -36 8 L 0 -6 L 36 8" fill="none" class="stroke-strong" stroke-width="1.4" />
+    <path class="beam stroke-accent" d="M -36 8 L 0 -6 L 36 8" fill="none" stroke-width="1.4" stroke-linecap="round" />
+    <g class="iso-1" transform="translate(-36, 7)">
+      <polygon points="0,-7 10,-2.5 0,2 -10,-2.5" class="bg-hover stroke-strong" stroke-width="1" />
+      <polygon points="-10,-2.5 0,2 0,10 -10,5.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="10,-2.5 0,2 0,10 10,5.5" class="bg-canvas stroke-strong" stroke-width="1" />
+    </g>
+    <g class="iso-2" transform="translate(0, -9)">
+      <polygon points="0,-9 12,-3.5 0,2 -12,-3.5" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon points="-12,-3.5 0,2 0,12 -12,6.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="12,-3.5 0,2 0,12 12,6.5" class="bg-canvas stroke-strong" stroke-width="1" />
+    </g>
+    <g class="iso-3" transform="translate(36, 7)">
+      <polygon points="0,-7 10,-2.5 0,2 -10,-2.5" class="bg-hover stroke-strong" stroke-width="1" />
+      <polygon points="-10,-2.5 0,2 0,10 -10,5.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="10,-2.5 0,2 0,10 10,5.5" class="bg-canvas stroke-strong" stroke-width="1" />
+    </g>
   </g>
 
   <!-- Description -->
-  <text x="22" y="120" class="font-ui" font-size="13.5" fill="#8B949E">Aplicación web Full Stack para digitalización e</text>
-  <text x="22" y="140" class="font-ui" font-size="13.5" fill="#8B949E">ingesta automatizada de reportes técnicos, con</text>
-  <text x="22" y="160" class="font-ui" font-size="13.5" fill="#8B949E">procesamiento en vivo y módulo bot en Telegram.</text>
+  <text x="22" y="124" class="font-sans text-secondary" font-size="13">Aplicación web Full Stack para digitalización e</text>
+  <text x="22" y="143" class="font-sans text-secondary" font-size="13">ingesta automatizada de reportes técnicos, con</text>
+  <text x="22" y="162" class="font-sans text-secondary" font-size="13">procesamiento en vivo y módulo bot en Telegram.</text>
 
-  <!-- Tech Chips -->
-  <g transform="translate(22, 180)">
-    <rect width="74" height="24" rx="6" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.38" stroke-width="1" />
-    <text x="37" y="16" text-anchor="middle" class="font-mono" font-size="11" font-weight="600" fill="#FFFFFF">Next.js</text>
+  <!-- Tech Tags -->
+  <g transform="translate(22, 182)">
+    <rect width="68" height="24" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="34" y="16" text-anchor="middle" class="font-sans text-secondary" font-size="11.5" font-weight="500">Next.js</text>
 
-    <rect x="82" y="0" width="52" height="24" rx="6" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.38" stroke-width="1" />
-    <text x="108" y="16" text-anchor="middle" class="font-mono" font-size="11" font-weight="600" fill="#FFFFFF">Bun</text>
+    <rect x="76" y="0" width="48" height="24" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="100" y="16" text-anchor="middle" class="font-sans text-secondary" font-size="11.5" font-weight="500">Bun</text>
 
-    <rect x="142" y="0" width="84" height="24" rx="6" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.38" stroke-width="1" />
-    <text x="184" y="16" text-anchor="middle" class="font-mono" font-size="11" font-weight="600" fill="#FFFFFF">Supabase</text>
+    <rect x="132" y="0" width="78" height="24" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="171" y="16" text-anchor="middle" class="font-sans text-secondary" font-size="11.5" font-weight="500">Supabase</text>
 
-    <rect x="234" y="0" width="112" height="24" rx="6" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.38" stroke-width="1" />
-    <text x="290" y="16" text-anchor="middle" class="font-mono" font-size="11" font-weight="600" fill="#FFFFFF">Telegram Bot</text>
+    <rect x="218" y="0" width="102" height="24" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+    <text x="269" y="16" text-anchor="middle" class="font-sans text-secondary" font-size="11.5" font-weight="500">Telegram Bot</text>
   </g>
 
-  <!-- Bottom CTA Bar -->
-  <line x1="22" y1="220" x2="398" y2="220" stroke="#0F2942" stroke-width="1" />
-  <text x="22" y="244" class="font-mono" font-size="11.5" fill="#8B949E">github.com/ZLUCK4270/SIREP</text>
-  <rect x="284" y="228" width="114" height="24" rx="12" fill="#0F2942" stroke="#00D4FF" stroke-opacity="0.65" stroke-width="1" />
-  <text x="341" y="244" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="#00D4FF">VER REPO ↗</text>
+  <!-- Footer CTA Row -->
+  <line x1="22" y1="222" x2="398" y2="222" class="stroke-subtle" stroke-width="1" />
+  <text x="22" y="248" class="font-mono text-muted" font-size="11.5">ZLUCK4270/SIREP</text>
+  <rect x="268" y="232" width="130" height="26" rx="5" class="fill-accent" />
+  <text x="333" y="249" text-anchor="middle" class="font-sans text-on-accent" font-size="11.5" font-weight="700">Ver repositorio →</text>
 </svg>

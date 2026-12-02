@@ -6,13 +6,13 @@
 
   <p>
     <a href="https://portafolio-three-sandy-55.vercel.app" target="_blank" rel="noopener noreferrer">
-      <img src="https://img.shields.io/badge/Portafolio-0D1117?style=for-the-badge&logo=vercel&logoColor=00D4FF" alt="Portafolio" />
+      <img src="https://img.shields.io/badge/Portafolio-D4724E?style=flat-square&logo=vercel&logoColor=141311" alt="Portafolio" />
     </a>
     <a href="https://www.linkedin.com/in/lucianoac25" target="_blank" rel="noopener noreferrer">
-      <img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=00D4FF" alt="LinkedIn" />
+      <img src="https://img.shields.io/badge/LinkedIn-1C1A17?style=flat-square&logo=linkedin&logoColor=ECE8E1" alt="LinkedIn" />
     </a>
     <a href="mailto:tu-correo@ejemplo.com">
-      <img src="https://img.shields.io/badge/Contacto-0D1117?style=for-the-badge&logo=gmail&logoColor=00D4FF" alt="Contacto" />
+      <img src="https://img.shields.io/badge/Contacto-1C1A17?style=flat-square&logo=gmail&logoColor=ECE8E1" alt="Contacto" />
     </a>
   </p>
 

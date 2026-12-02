@@ -1,80 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 140" width="100%" role="img" aria-labelledby="footer-title footer-desc">
-  <title id="footer-title">Footer — Luciano Acuña (@ZLUCK4270)</title>
-  <desc id="footer-desc">Pie de perfil Cyber-Tech animado con ondas cyan y disponibilidad para colaborar en ingeniería de software, IA aplicada y hackathons.</desc>
-
-  <defs>
-    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#0F2942" />
-    </linearGradient>
-
-    <linearGradient id="footerWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.12" />
-      <stop offset="50%" stop-color="#0F2942" stop-opacity="0.75" />
-      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.12" />
-    </linearGradient>
-
-    <linearGradient id="footerWave2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.8" />
-      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#0F2942" stop-opacity="0.8" />
-    </linearGradient>
-
-    <linearGradient id="horizonGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.08" />
-      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.08" />
-    </linearGradient>
-
-    <clipPath id="footerClip">
-      <rect x="2" y="2" width="836" height="136" rx="16" />
-    </clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 128" width="100%" role="img" aria-labelledby="footer-title footer-desc">
+  <title id="footer-title">Pie de perfil — Luciano Acuña (@ZLUCK4270)</title>
+  <desc id="footer-desc">Colofón editorial con disponibilidad para colaborar en ingeniería de software, IA aplicada y hackathons.</desc>
 
   <style>
-    .font-ui {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    :root {
+      --bg-canvas: #141311;
+      --bg-surface: #1C1A17;
+      --bg-elevated: #24211D;
+      --bg-hover: #2C2823;
+      --border-subtle: #2E2A25;
+      --border-strong: #423C35;
+      --text-primary: #ECE8E1;
+      --text-secondary: #ABA49A;
+      --text-muted: #8B847B;
+      --accent-primary: #D4724E;
+      --accent-hover: #E08664;
+      --accent-foreground: #141311;
+      --status-success: #6F9E7B;
+      --status-warning: #C99B52;
+      --status-error: #C4635E;
+    }
+
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     }
     .font-mono {
-      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    .heading-tight {
+      letter-spacing: -0.02em;
     }
 
-    @keyframes fWaveA {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(-80px); }
-    }
-    @keyframes fWaveB {
-      0%, 100% { transform: translateX(-65px); }
-      50% { transform: translateX(15px); }
-    }
-    @keyframes fPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
+    .bg-canvas { fill: var(--bg-canvas); }
+    .bg-surface { fill: var(--bg-surface); }
+    .bg-elevated { fill: var(--bg-elevated); }
+    .bg-hover { fill: var(--bg-hover); }
+    .fill-accent { fill: var(--accent-primary); }
+    .fill-success { fill: var(--status-success); }
+    .fill-muted { fill: var(--text-muted); }
 
-    .fw-a { animation: fWaveA 10s ease-in-out infinite; }
-    .fw-b { animation: fWaveB 13s ease-in-out infinite; }
-    .fp { animation: fPulse 2.4s ease-in-out infinite; }
+    .stroke-subtle { stroke: var(--border-subtle); }
+    .stroke-strong { stroke: var(--border-strong); }
+    .stroke-accent { stroke: var(--accent-primary); }
+
+    .text-primary { fill: var(--text-primary); }
+    .text-secondary { fill: var(--text-secondary); }
+    .text-muted { fill: var(--text-muted); }
+    .text-accent { fill: var(--accent-primary); }
+    .text-on-accent { fill: var(--accent-foreground); }
+
+    @keyframes ruleBreath {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.45; }
+    }
+    @keyframes blockFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .accent-rule { animation: ruleBreath 4.6s ease-in-out infinite; }
+    .cube-l { animation: blockFloat 5.4s ease-in-out infinite; }
+    .cube-r { animation: blockFloat 5.4s ease-in-out infinite 2.7s; }
 
     @media (prefers-reduced-motion: reduce) {
-      .fw-a, .fw-b, .fp { animation: none !important; }
+      .accent-rule, .cube-l, .cube-r { animation: none !important; }
     }
   </style>
 
-  <g clip-path="url(#footerClip)">
-    <rect x="2" y="2" width="836" height="136" rx="16" fill="url(#footerBg)" />
-    <path class="fw-a" d="M 0 86 C 180 62, 340 112, 520 84 C 680 60, 820 104, 980 82 L 980 150 L 0 150 Z" fill="url(#footerWave1)" />
-    <path class="fw-b" d="M 0 98 C 190 120, 350 72, 540 100 C 710 122, 840 78, 980 98 L 980 150 L 0 150 Z" fill="url(#footerWave2)" />
+  <rect x="1" y="1" width="838" height="126" rx="10" class="bg-canvas stroke-subtle" stroke-width="1" />
+  <line x1="120" y1="24" x2="720" y2="24" class="stroke-subtle" stroke-width="1" />
+  <line class="accent-rule stroke-accent" x1="380" y1="24" x2="460" y2="24" stroke-width="2" stroke-linecap="round" />
+
+  <g transform="translate(56, 66)">
+    <g class="cube-l">
+      <polygon points="0,-9 12,-3 0,3 -12,-3" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon points="-12,-3 0,3 0,13 -12,7" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="12,-3 0,3 0,13 12,7" class="bg-surface stroke-strong" stroke-width="1" />
+    </g>
   </g>
 
-  <rect x="2" y="2" width="836" height="136" rx="16" fill="none" stroke="#0F2942" stroke-width="1.5" />
+  <g transform="translate(784, 66)">
+    <g class="cube-r">
+      <polygon points="0,-9 12,-3 0,3 -12,-3" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon points="-12,-3 0,3 0,13 -12,7" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="12,-3 0,3 0,13 12,7" class="bg-surface stroke-strong" stroke-width="1" />
+    </g>
+  </g>
 
-  <!-- Horizon Accent Line -->
-  <line x1="120" y1="24" x2="720" y2="24" stroke="url(#horizonGlow)" stroke-width="1.5" />
-  <circle class="fp" cx="120" cy="24" r="3" fill="#00D4FF" />
-  <circle class="fp" cx="720" cy="24" r="3" fill="#00D4FF" />
-
-  <!-- Text -->
-  <text x="420" y="62" text-anchor="middle" class="font-ui" font-size="14.5" font-weight="600" fill="#FFFFFF">Abierto a colaborar en proyectos de ingeniería de software, Inteligencia Artificial aplicada y hackathons.</text>
-  <text x="420" y="96" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#00D4FF" letter-spacing="1.4">DESIGNED &amp; ENGINEERED BY LUCIANO ACUÑA · @ZLUCK4270</text>
+  <text x="420" y="62" text-anchor="middle" class="font-sans text-primary" font-size="14.5" font-weight="500">Abierto a colaborar en proyectos de ingeniería de software, Inteligencia Artificial aplicada y hackathons.</text>
+  <text x="420" y="94" text-anchor="middle" class="font-sans text-muted" font-size="12">Luciano Acuña · <tspan class="font-mono text-secondary">@ZLUCK4270</tspan> · Lima, Perú</text>
 </svg>

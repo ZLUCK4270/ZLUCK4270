@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { renderTokenCss } from './design-tokens.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -9,28 +10,6 @@ const OUTPUT_PATH = resolve(__dirname, '..', 'assets', 'stats.svg');
 const USERNAME_RE = /^[a-zA-Z0-9-]{1,39}$/;
 const REQUEST_TIMEOUT_MS = 15_000;
 const BAR_TRACK_WIDTH = 344;
-
-const LANGUAGE_COLORS = {
-  TypeScript: '#3178C6',
-  JavaScript: '#F7DF1E',
-  Python: '#3776AB',
-  HTML: '#E34F26',
-  CSS: '#1572B6',
-  SQL: '#00D4FF',
-  PLpgSQL: '#4169E1',
-  Shell: '#89E051',
-  Dockerfile: '#2496ED',
-  Astro: '#FF5D01',
-  Jupyter: '#DA5B0B',
-  'Jupyter Notebook': '#DA5B0B',
-  Go: '#00ADD8',
-  Rust: '#DEA584',
-  Java: '#B07219',
-  'C#': '#178600',
-  'C++': '#F34B7D',
-  C: '#555555',
-  PHP: '#4F5D95',
-};
 
 /**
  * Validates a GitHub username against GitHub handle rules.
@@ -72,10 +51,10 @@ export function formatMetric(value) {
 }
 
 /**
- * Aggregates language byte counts into a sorted Top-N list with normalized percentages.
+ * Aggregates language byte counts into a sorted Top-N list with normalized percentages and tonal rank.
  * @param {Record<string, number>} languageTotals
  * @param {number} [limit=5]
- * @returns {Array<{ name: string, bytes: number, percent: number, color: string }>}
+ * @returns {Array<{ name: string, bytes: number, percent: number, rank: number }>}
  */
 export function computeTopLanguages(languageTotals, limit = 5) {
   const entries = Object.entries(languageTotals ?? {})
@@ -91,14 +70,14 @@ export function computeTopLanguages(languageTotals, limit = 5) {
     return [];
   }
 
-  return entries.slice(0, limit).map(([name, bytes]) => {
+  return entries.slice(0, limit).map(([name, bytes], index) => {
     const rawPercent = (bytes / totalBytes) * 100;
     const percent = Math.max(0.1, Math.min(100, Math.round(rawPercent * 10) / 10));
     return {
       name,
       bytes,
       percent,
-      color: LANGUAGE_COLORS[name] ?? '#00D4FF',
+      rank: index + 1,
     };
   });
 }
@@ -147,7 +126,6 @@ async function fetchViaGraphQL(username, token) {
                 size
                 node {
                   name
-                  color
                 }
               }
             }
@@ -183,9 +161,6 @@ async function fetchViaGraphQL(username, token) {
     for (const edge of repo.languages?.edges ?? []) {
       const langName = edge.node?.name;
       if (!langName) continue;
-      if (edge.node?.color && !LANGUAGE_COLORS[langName]) {
-        LANGUAGE_COLORS[langName] = edge.node.color;
-      }
       languageTotals[langName] = (languageTotals[langName] ?? 0) + (edge.size ?? 0);
     }
   }
@@ -230,7 +205,8 @@ async function fetchViaRest(username, token) {
   let usedRepoLanguageBytes = false;
 
   if (Number.isFinite(remaining) && remaining > 15 && ownRepos.length > 0) {
-    const sampleRepos = ownRepos.slice(0, Math.min(20, Math.max(1, remaining - 10)));
+    const maxSample = token ? 20 : 8;
+    const sampleRepos = ownRepos.slice(0, Math.min(maxSample, Math.max(1, remaining - 10)));
     for (const repo of sampleRepos) {
       try {
         const { data: langMap, headers: langHeaders } = await fetchJson(repo.languages_url, { headers });
@@ -285,7 +261,7 @@ export async function fetchGitHubStats(username, token = '') {
 }
 
 /**
- * Renders the Cyber-Tech GitHub telemetry SVG dashboard.
+ * Renders the editorial GitHub telemetry SVG dashboard using semantic design tokens only.
  * @param {object} stats
  * @returns {string}
  */
@@ -295,20 +271,23 @@ export function renderStatsSvg(stats) {
   const safeSource = escapeXml(stats.source ?? 'GitHub API');
 
   const kpis = [
-    { label: 'Repos Públicos', value: formatMetric(stats.publicRepos), x: 24, y: 60 },
-    { label: 'Estrellas', value: formatMetric(stats.totalStars), x: 222, y: 60 },
-    { label: escapeXml(stats.thirdMetricLabel ?? 'Total Forks'), value: formatMetric(stats.thirdMetricValue), x: 24, y: 162 },
-    { label: 'Seguidores', value: formatMetric(stats.followers), x: 222, y: 162 },
+    { label: 'Repos públicos', value: formatMetric(stats.publicRepos), x: 24, y: 60, accent: true },
+    { label: 'Estrellas', value: formatMetric(stats.totalStars), x: 222, y: 60, accent: false },
+    { label: escapeXml(stats.thirdMetricLabel ?? 'Total Forks'), value: formatMetric(stats.thirdMetricValue), x: 24, y: 162, accent: false },
+    { label: 'Seguidores', value: formatMetric(stats.followers), x: 222, y: 162, accent: false },
   ];
 
   const kpiCards = kpis
     .map(
       (kpi, idx) => `  <g transform="translate(${kpi.x}, ${kpi.y})">
-    <rect width="186" height="90" rx="12" fill="url(#tileGrad)" />
-    <rect class="kpi-edge-${idx + 1}" width="186" height="90" rx="12" fill="none" stroke="#00D4FF" stroke-width="1.2" />
-    <text x="16" y="30" class="font-mono" font-size="11" font-weight="600" fill="#8B949E">${kpi.label}</text>
-    <text x="16" y="68" class="font-ui" font-size="30" font-weight="800" fill="#FFFFFF">${escapeXml(kpi.value)}</text>
-    <circle class="led" cx="164" cy="24" r="3" fill="#00D4FF" />
+    <rect width="186" height="90" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="16" y="30" class="font-sans text-secondary" font-size="12" font-weight="500">${kpi.label}</text>
+    <text x="16" y="69" class="font-mono text-primary" font-size="28" font-weight="700">${escapeXml(kpi.value)}</text>
+    <g class="mini-cube-${idx + 1}" transform="translate(160, 26)">
+      <polygon points="0,-5 6,-2 0,1 -6,-2" class="${kpi.accent ? 'fill-accent' : 'bg-hover'} stroke-strong" stroke-width="1" />
+      <polygon points="-6,-2 0,1 0,7 -6,4" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="6,-2 0,1 0,7 6,4" class="bg-canvas stroke-strong" stroke-width="1" />
+    </g>
   </g>`,
     )
     .join('\n');
@@ -318,111 +297,98 @@ export function renderStatsSvg(stats) {
     languages.length > 0
       ? languages
           .map((lang, idx) => {
-            const y = 44 + idx * 29;
+            const y = 46 + idx * 29;
             const pct = Number.isFinite(lang.percent) ? Math.max(0, Math.min(100, lang.percent)) : 0;
             const fillWidth = Math.max(6, Math.round((pct / 100) * BAR_TRACK_WIDTH));
-            const safeColor = /^#[0-9A-Fa-f]{6}$/.test(lang.color) ? lang.color : '#00D4FF';
+            const rank = Math.max(1, Math.min(5, Number(lang.rank) || idx + 1));
             return `    <g transform="translate(20, ${y})">
-      <circle cx="6" cy="7" r="3.8" fill="${safeColor}" />
-      <text x="17" y="10.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">${escapeXml(lang.name)}</text>
-      <text x="${BAR_TRACK_WIDTH}" y="10.5" text-anchor="end" class="font-mono" font-size="11" font-weight="700" fill="#00D4FF">${pct.toFixed(1)}%</text>
-      <rect x="0" y="15" width="${BAR_TRACK_WIDTH}" height="6" rx="3" fill="#0D1117" stroke="#0F2942" stroke-width="0.8" />
+      <circle cx="5" cy="7" r="3.2" class="lang-rank-${rank}" />
+      <text x="16" y="10.5" class="font-sans text-primary" font-size="12" font-weight="600">${escapeXml(lang.name)}</text>
+      <text x="${BAR_TRACK_WIDTH}" y="10.5" text-anchor="end" class="font-mono ${rank === 1 ? 'text-accent' : 'text-secondary'}" font-size="11" font-weight="600">${pct.toFixed(1)}%</text>
+      <rect x="0" y="15" width="${BAR_TRACK_WIDTH}" height="6" rx="3" class="bg-canvas stroke-subtle" stroke-width="0.8" />
       <g transform="translate(0, 15)">
-        <rect class="bar-fill bar-${idx + 1}" x="0" y="0" width="${fillWidth}" height="6" rx="3" fill="${safeColor}" />
+        <rect class="bar-fill bar-${idx + 1} lang-rank-${rank}" x="0" y="0" width="${fillWidth}" height="6" rx="3" />
       </g>
     </g>`;
           })
           .join('\n')
-      : `    <text x="192" y="120" text-anchor="middle" class="font-mono" font-size="12" fill="#8B949E">Sin datos de lenguajes públicos</text>`;
+      : `    <text x="192" y="120" text-anchor="middle" class="font-sans text-muted" font-size="12">Sin datos de lenguajes públicos</text>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 315" width="100%" role="img" aria-labelledby="stats-title stats-desc">
-  <title id="stats-title">Estadísticas de GitHub de @${safeUser}</title>
-  <desc id="stats-desc">Panel de telemetría en vivo con repositorios, estrellas, actividad, seguidores y top 5 de lenguajes más usados.</desc>
-
-  <defs>
-    <linearGradient id="statsBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#0B1929" />
-    </linearGradient>
-
-    <linearGradient id="tileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.48" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0.94" />
-    </linearGradient>
-  </defs>
-
-  <style>
-    .font-ui {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  const css = renderTokenCss(`
+    @keyframes cubeRest {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
     }
-    .font-mono {
-      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    @keyframes kpiGlow {
-      0%, 100% { stroke-opacity: 0.34; }
-      50% { stroke-opacity: 0.82; }
-    }
-
     @keyframes barGrow {
       0% { transform: scaleX(0); }
       100% { transform: scaleX(1); }
     }
-
-    @keyframes pulseLed {
+    @keyframes statusBreath {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+      50% { opacity: 0.45; }
     }
 
-    .kpi-edge-1 { animation: kpiGlow 4s ease-in-out infinite; }
-    .kpi-edge-2 { animation: kpiGlow 4s ease-in-out infinite 1s; }
-    .kpi-edge-3 { animation: kpiGlow 4s ease-in-out infinite 2s; }
-    .kpi-edge-4 { animation: kpiGlow 4s ease-in-out infinite 3s; }
-    .led { animation: pulseLed 2s ease-in-out infinite; }
+    .lang-rank-1 { fill: var(--accent-primary); }
+    .lang-rank-2 { fill: var(--text-secondary); }
+    .lang-rank-3 { fill: var(--text-muted); }
+    .lang-rank-4 { fill: var(--border-strong); }
+    .lang-rank-5 { fill: var(--bg-hover); stroke: var(--border-strong); stroke-width: 0.8; }
+
+    .mini-cube-1 { animation: cubeRest 5.4s ease-in-out infinite; }
+    .mini-cube-2 { animation: cubeRest 5.4s ease-in-out infinite 1.3s; }
+    .mini-cube-3 { animation: cubeRest 5.4s ease-in-out infinite 2.6s; }
+    .mini-cube-4 { animation: cubeRest 5.4s ease-in-out infinite 3.9s; }
+    .status-dot { animation: statusBreath 3.2s ease-in-out infinite; }
 
     .bar-fill { transform: scaleX(1); }
-    .bar-1 { animation: barGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .bar-2 { animation: barGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
-    .bar-3 { animation: barGrow 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
-    .bar-4 { animation: barGrow 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
-    .bar-5 { animation: barGrow 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+    .bar-1 { animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .bar-2 { animation: barGrow 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .bar-3 { animation: barGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .bar-4 { animation: barGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    .bar-5 { animation: barGrow 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
 
     @media (prefers-reduced-motion: reduce) {
-      .kpi-edge-1, .kpi-edge-2, .kpi-edge-3, .kpi-edge-4, .led,
+      .mini-cube-1, .mini-cube-2, .mini-cube-3, .mini-cube-4, .status-dot,
       .bar-1, .bar-2, .bar-3, .bar-4, .bar-5 {
         animation: none !important;
       }
       .bar-fill { transform: scaleX(1) !important; }
     }
-  </style>
+  `);
 
-  <!-- Main Container -->
-  <rect x="2" y="2" width="836" height="311" rx="16" fill="url(#statsBg)" stroke="#0F2942" stroke-width="1.5" />
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 315" width="100%" role="img" aria-labelledby="stats-title stats-desc">
+  <title id="stats-title">Actividad en GitHub de @${safeUser}</title>
+  <desc id="stats-desc">Métricas editoriales con repositorios públicos, estrellas, actividad, seguidores y distribución de lenguajes.</desc>
 
-  <!-- Top Telemetry Header -->
-  <circle class="led" cx="30" cy="28" r="4" fill="#00D4FF" />
-  <text x="44" y="32" class="font-mono" font-size="12" font-weight="700" fill="#00D4FF" letter-spacing="1.2">// 04 · TELEMETRÍA GITHUB</text>
-  <rect x="652" y="16" width="164" height="22" rx="11" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="1" />
-  <circle class="led" cx="667" cy="27" r="3" fill="#3FB950" />
-  <text x="678" y="31" class="font-mono" font-size="10" font-weight="700" fill="#8B949E">AUTO-SYNC · NODE.JS</text>
-  <line x1="24" y1="45" x2="816" y2="45" stroke="#0F2942" stroke-width="1" />
+  ${css}
+
+  <!-- Base Canvas -->
+  <rect x="1" y="1" width="838" height="313" rx="10" class="bg-canvas stroke-subtle" stroke-width="1" />
+
+  <!-- Editorial Header -->
+  <text x="26" y="33" class="font-mono text-accent" font-size="12" font-weight="700">04</text>
+  <text x="50" y="33" class="font-sans heading-tight text-primary" font-size="16" font-weight="700">Actividad en GitHub</text>
+  <rect x="658" y="17" width="158" height="22" rx="4" class="bg-surface stroke-subtle" stroke-width="1" />
+  <circle class="status-dot fill-success" cx="672" cy="28" r="3" />
+  <text x="683" y="31.5" class="font-sans text-secondary" font-size="11" font-weight="500">Auto-sync · Node.js</text>
+  <line x1="24" y1="46" x2="816" y2="46" class="stroke-subtle" stroke-width="1" />
 
   <!-- Left 2x2 KPI Tiles -->
 ${kpiCards}
 
-  <!-- Right Top Languages Panel -->
+  <!-- Right Top Languages Card -->
   <g transform="translate(432, 60)">
-    <rect width="384" height="192" rx="12" fill="url(#tileGrad)" stroke="#00D4FF" stroke-opacity="0.36" stroke-width="1.2" />
-    <text x="20" y="24" class="font-mono" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">TOP LENGUAJES</text>
-    <text x="364" y="24" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">DISTRIBUCIÓN</text>
-    <line x1="20" y1="34" x2="364" y2="34" stroke="#0F2942" stroke-width="1" />
+    <rect width="384" height="194" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="20" y="25" class="font-sans heading-tight text-primary" font-size="13.5" font-weight="700">Top lenguajes</text>
+    <text x="364" y="25" text-anchor="end" class="font-sans text-muted" font-size="11.5">Distribución</text>
+    <line x1="20" y1="35" x2="364" y2="35" class="stroke-subtle" stroke-width="1" />
 ${langRows}
   </g>
 
-  <!-- Bottom Telemetry Strip -->
-  <line x1="24" y1="270" x2="816" y2="270" stroke="#0F2942" stroke-width="1" />
-  <text x="24" y="292" class="font-mono" font-size="11" fill="#8B949E">Fuente: ${safeSource} · @${safeUser}</text>
-  <text x="816" y="292" text-anchor="end" class="font-mono" font-size="11" fill="#00D4FF">Actualizado: ${safeDate}</text>
+  <!-- Bottom Metadata Strip -->
+  <line x1="24" y1="270" x2="816" y2="270" class="stroke-subtle" stroke-width="1" />
+  <text x="24" y="293" class="font-mono text-muted" font-size="11">Fuente: ${safeSource} · @${safeUser}</text>
+  <text x="816" y="293" text-anchor="end" class="font-mono text-secondary" font-size="11">Actualizado: ${safeDate}</text>
 </svg>
 `;
 }

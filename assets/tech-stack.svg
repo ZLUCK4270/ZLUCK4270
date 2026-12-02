@@ -1,199 +1,171 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="100%" role="img" aria-labelledby="stack-title stack-desc">
-  <title id="stack-title">Tech Stack — Luciano Acuña</title>
-  <desc id="stack-desc">Panel Cyber-Tech animado con trazos de circuito y el ecosistema tecnológico de Luciano Acuña: Lenguajes, Frontend &amp; UI, Backend &amp; Datos y Herramientas &amp; Cloud.</desc>
-
-  <defs>
-    <linearGradient id="stackBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#0B1929" />
-    </linearGradient>
-
-    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.42" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0.94" />
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="100%" role="img" aria-labelledby="stack-title stack-desc">
+  <title id="stack-title">Stack técnico — Luciano Acuña</title>
+  <desc id="stack-desc">Ecosistema tecnológico organizado en Lenguajes, Frontend &amp; UI, Backend &amp; Datos y Herramientas &amp; Cloud.</desc>
 
   <style>
-    .font-ui {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    :root {
+      --bg-canvas: #141311;
+      --bg-surface: #1C1A17;
+      --bg-elevated: #24211D;
+      --bg-hover: #2C2823;
+      --border-subtle: #2E2A25;
+      --border-strong: #423C35;
+      --text-primary: #ECE8E1;
+      --text-secondary: #ABA49A;
+      --text-muted: #8B847B;
+      --accent-primary: #D4724E;
+      --accent-hover: #E08664;
+      --accent-foreground: #141311;
+      --status-success: #6F9E7B;
+      --status-warning: #C99B52;
+      --status-error: #C4635E;
+    }
+
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     }
     .font-mono {
-      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    .heading-tight {
+      letter-spacing: -0.02em;
     }
 
-    @keyframes circuitFlow {
-      0% { stroke-dashoffset: 120; }
+    .bg-canvas { fill: var(--bg-canvas); }
+    .bg-surface { fill: var(--bg-surface); }
+    .bg-elevated { fill: var(--bg-elevated); }
+    .bg-hover { fill: var(--bg-hover); }
+    .fill-accent { fill: var(--accent-primary); }
+    .fill-success { fill: var(--status-success); }
+    .fill-muted { fill: var(--text-muted); }
+
+    .stroke-subtle { stroke: var(--border-subtle); }
+    .stroke-strong { stroke: var(--border-strong); }
+    .stroke-accent { stroke: var(--accent-primary); }
+
+    .text-primary { fill: var(--text-primary); }
+    .text-secondary { fill: var(--text-secondary); }
+    .text-muted { fill: var(--text-muted); }
+    .text-accent { fill: var(--accent-primary); }
+    .text-on-accent { fill: var(--accent-foreground); }
+
+    @keyframes axisSignal {
+      0% { stroke-dashoffset: 100; }
       100% { stroke-dashoffset: 0; }
     }
-
-    @keyframes ledPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+    @keyframes hubRest {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
     }
-
-    .trace {
-      stroke-dasharray: 12 18;
-      animation: circuitFlow 2.6s linear infinite;
-    }
-    .led-1 { animation: ledPulse 2.4s ease-in-out infinite; }
-    .led-2 { animation: ledPulse 2.4s ease-in-out infinite 0.6s; }
-    .led-3 { animation: ledPulse 2.4s ease-in-out infinite 1.2s; }
-    .led-4 { animation: ledPulse 2.4s ease-in-out infinite 1.8s; }
+    .signal-line { stroke-dasharray: 10 22; animation: axisSignal 4.5s linear infinite; }
+    .hub { animation: hubRest 5.4s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .trace, .led-1, .led-2, .led-3, .led-4 {
-        animation: none !important;
-      }
+      .signal-line, .hub { animation: none !important; }
     }
   </style>
 
-  <!-- Container -->
-  <rect x="2" y="2" width="836" height="356" rx="16" fill="url(#stackBg)" stroke="#0F2942" stroke-width="1.5" />
+  <!-- Base Canvas -->
+  <rect x="1" y="1" width="838" height="366" rx="10" class="bg-canvas stroke-subtle" stroke-width="1" />
 
-  <!-- Header -->
-  <circle class="led-1" cx="30" cy="28" r="4" fill="#00D4FF" />
-  <text x="44" y="32" class="font-mono" font-size="12" font-weight="700" fill="#00D4FF" letter-spacing="1.2">// 02 · TECH STACK</text>
-  <text x="812" y="32" text-anchor="end" class="font-mono" font-size="11" fill="#8B949E">ECOSISTEMA TÉCNICO · 21 TECNOLOGÍAS</text>
-  <line x1="24" y1="45" x2="816" y2="45" stroke="#0F2942" stroke-width="1" />
+  <!-- Editorial Header -->
+  <text x="26" y="33" class="font-mono text-accent" font-size="12" font-weight="700">02</text>
+  <text x="50" y="33" class="font-sans heading-tight text-primary" font-size="16" font-weight="700">Stack técnico</text>
+  <text x="814" y="33" text-anchor="end" class="font-mono text-muted" font-size="11.5">21 tecnologías</text>
+  <line x1="24" y1="46" x2="816" y2="46" class="stroke-subtle" stroke-width="1" />
 
-  <!-- Connecting Circuit Traces between 2x2 panels -->
-  <g fill="none" stroke-width="1.5">
-    <path d="M 410 122 H 430 M 410 264 H 430 M 217 190 V 206 M 623 190 V 206" stroke="#0F2942" />
-    <path class="trace" d="M 410 122 H 430 M 410 264 H 430 M 217 190 V 206 M 623 190 V 206" stroke="#00D4FF" stroke-opacity="0.85" />
-    <circle cx="420" cy="198" r="6" fill="#0D1117" stroke="#00D4FF" stroke-width="1.5" />
-    <circle class="led-2" cx="420" cy="198" r="2.5" fill="#00D4FF" />
+  <!-- Subtle Structural Drafting Axes & Isometric Junction -->
+  <g fill="none" stroke-width="1">
+    <path d="M 410 126 H 430 M 410 278 H 430 M 217 192 V 210 M 623 192 V 210" class="stroke-subtle" />
+    <path class="signal-line stroke-accent" d="M 410 126 H 430 M 410 278 H 430 M 217 192 V 210 M 623 192 V 210" stroke-opacity="0.7" />
+  </g>
+  <g transform="translate(420, 201)">
+    <g class="hub">
+      <polygon points="0,-9 11,-3.5 0,2 -11,-3.5" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon points="-11,-3.5 0,2 0,10 -11,4.5" class="bg-elevated stroke-strong" stroke-width="1" />
+      <polygon points="11,-3.5 0,2 0,10 11,4.5" class="bg-surface stroke-strong" stroke-width="1" />
+    </g>
   </g>
 
   <!-- Panel 1: Lenguajes -->
   <g transform="translate(24, 60)">
-    <rect width="386" height="130" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
-    <circle class="led-1" cx="20" cy="24" r="3.5" fill="#00D4FF" />
-    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">LENGUAJES</text>
-    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">CORE</text>
-    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
-
-    <!-- Chips (4) -->
-    <g transform="translate(16, 56)">
-      <rect width="112" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="14" r="3.5" fill="#3178C6" />
-      <text x="25" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">TypeScript</text>
-
-      <rect x="122" y="0" width="112" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="136" cy="14" r="3.5" fill="#F7DF1E" />
-      <text x="147" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">JavaScript</text>
-
-      <rect x="244" y="0" width="96" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="258" cy="14" r="3.5" fill="#3776AB" />
-      <text x="269" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Python</text>
-
-      <rect x="0" y="38" width="84" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="52" r="3.5" fill="#00D4FF" />
-      <text x="25" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">SQL</text>
+    <rect width="386" height="132" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Lenguajes</text>
+    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">04</text>
+    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
+    <g transform="translate(16, 54)">
+      <rect x="0" y="0" width="98" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="49" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">TypeScript</text>
+      <rect x="106" y="0" width="98" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="155" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">JavaScript</text>
+      <rect x="212" y="0" width="80" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="252" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Python</text>
+      <rect x="300" y="0" width="54" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="327" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">SQL</text>
     </g>
   </g>
 
   <!-- Panel 2: Frontend & UI -->
   <g transform="translate(430, 60)">
-    <rect width="386" height="130" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
-    <circle class="led-2" cx="20" cy="24" r="3.5" fill="#00D4FF" />
-    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">FRONTEND &amp; UI</text>
-    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">INTERFACE</text>
-    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
-
-    <!-- Chips (5) -->
-    <g transform="translate(16, 56)">
-      <rect width="92" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="14" r="3.5" fill="#61DAFB" />
-      <text x="25" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">React</text>
-
-      <rect x="102" y="0" width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="116" cy="14" r="3.5" fill="#FFFFFF" />
-      <text x="127" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Next.js</text>
-
-      <rect x="210" y="0" width="128" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="224" cy="14" r="3.5" fill="#06B6D4" />
-      <text x="235" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Tailwind CSS</text>
-
-      <rect x="0" y="38" width="96" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="52" r="3.5" fill="#E34F26" />
-      <text x="25" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">HTML5</text>
-
-      <rect x="106" y="38" width="88" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="120" cy="52" r="3.5" fill="#1572B6" />
-      <text x="131" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">CSS3</text>
+    <rect width="386" height="132" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Frontend &amp; UI</text>
+    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">05</text>
+    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
+    <g transform="translate(16, 54)">
+      <rect x="0" y="0" width="74" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="37" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">React</text>
+      <rect x="82" y="0" width="82" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="123" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Next.js</text>
+      <rect x="172" y="0" width="114" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="229" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Tailwind CSS</text>
+      <rect x="0" y="36" width="78" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="39" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">HTML5</text>
+      <rect x="86" y="36" width="70" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="121" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">CSS3</text>
     </g>
   </g>
 
   <!-- Panel 3: Backend & Datos -->
-  <g transform="translate(24, 206)">
-    <rect width="386" height="134" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
-    <circle class="led-3" cx="20" cy="24" r="3.5" fill="#00D4FF" />
-    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">BACKEND &amp; DATOS</text>
-    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">APIS · VECTOR DB</text>
-    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
-
-    <!-- Chips (7) -->
+  <g transform="translate(24, 210)">
+    <rect width="386" height="136" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Backend &amp; Datos</text>
+    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">07</text>
+    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
     <g transform="translate(16, 54)">
-      <rect width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="14" r="3.5" fill="#339933" />
-      <text x="25" y="18.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">Node.js</text>
-
-      <rect x="106" y="0" width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="120" cy="14" r="3.5" fill="#009688" />
-      <text x="131" y="18.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">FastAPI</text>
-
-      <rect x="212" y="0" width="118" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="226" cy="14" r="3.5" fill="#4169E1" />
-      <text x="237" y="18.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">PostgreSQL</text>
-
-      <rect x="0" y="38" width="84" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="52" r="3.5" fill="#4479A1" />
-      <text x="25" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">MySQL</text>
-
-      <rect x="92" y="38" width="86" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="106" cy="52" r="3.5" fill="#00D4FF" />
-      <text x="117" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">SQLite</text>
-
-      <rect x="186" y="38" width="102" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="200" cy="52" r="3.5" fill="#3ECF8E" />
-      <text x="211" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">Supabase</text>
-
-      <rect x="296" y="38" width="74" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="309" cy="52" r="3.5" fill="#DC244C" />
-      <text x="319" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">Qdrant</text>
+      <rect x="0" y="0" width="82" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="41" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Node.js</text>
+      <rect x="90" y="0" width="80" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="130" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">FastAPI</text>
+      <rect x="178" y="0" width="102" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="229" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">PostgreSQL</text>
+      <rect x="288" y="0" width="66" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="321" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">MySQL</text>
+      <rect x="0" y="36" width="72" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="36" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">SQLite</text>
+      <rect x="80" y="36" width="92" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="126" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Supabase</text>
+      <rect x="180" y="36" width="78" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="219" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Qdrant</text>
     </g>
   </g>
 
   <!-- Panel 4: Herramientas & Cloud -->
-  <g transform="translate(430, 206)">
-    <rect width="386" height="134" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
-    <circle class="led-4" cx="20" cy="24" r="3.5" fill="#00D4FF" />
-    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">HERRAMIENTAS &amp; CLOUD</text>
-    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">DEVOPS</text>
-    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
-
-    <!-- Chips (5) -->
+  <g transform="translate(430, 210)">
+    <rect width="386" height="136" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
+    <text x="18" y="27" class="font-sans heading-tight text-primary" font-size="14" font-weight="700">Herramientas &amp; Cloud</text>
+    <text x="368" y="27" text-anchor="end" class="font-mono text-muted" font-size="11">05</text>
+    <line x1="16" y1="40" x2="370" y2="40" class="stroke-subtle" stroke-width="1" />
     <g transform="translate(16, 54)">
-      <rect width="96" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="14" r="3.5" fill="#2496ED" />
-      <text x="25" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Docker</text>
-
-      <rect x="106" y="0" width="78" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="120" cy="14" r="3.5" fill="#F05032" />
-      <text x="131" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Git</text>
-
-      <rect x="194" y="0" width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="208" cy="14" r="3.5" fill="#FFFFFF" />
-      <text x="219" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">GitHub</text>
-
-      <rect x="0" y="38" width="94" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="14" cy="52" r="3.5" fill="#FFFFFF" />
-      <text x="25" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Vercel</text>
-
-      <rect x="104" y="38" width="88" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
-      <circle cx="118" cy="52" r="3.5" fill="#FCC624" />
-      <text x="129" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Linux</text>
+      <rect x="0" y="0" width="80" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="40" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Docker</text>
+      <rect x="88" y="0" width="56" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="116" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Git</text>
+      <rect x="152" y="0" width="80" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="192" y="18" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">GitHub</text>
+      <rect x="0" y="36" width="76" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="38" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Vercel</text>
+      <rect x="84" y="36" width="72" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
+      <text x="120" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Linux</text>
     </g>
   </g>
 </svg>
