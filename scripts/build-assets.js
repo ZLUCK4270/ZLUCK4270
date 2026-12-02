@@ -240,8 +240,8 @@ function renderAboutBentoSvg() {
     <rect width="386" height="112" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
     <g transform="translate(34, 34)">
       <polygon points="0,0 13,5.5 0,11 -13,5.5" class="bg-elevated stroke-strong" stroke-width="1" />
-      <polygon class="iso-b" points="0,-6 13,-0.5 0,5 -13,-0.5" class="bg-hover stroke-strong" stroke-width="1" />
-      <polygon class="iso-a" points="0,-12 13,-6.5 0,-1 -13,-6.5" class="fill-accent stroke-strong" stroke-width="1" />
+      <polygon class="iso-b bg-hover stroke-strong" points="0,-6 13,-0.5 0,5 -13,-0.5" stroke-width="1" />
+      <polygon class="iso-a fill-accent stroke-strong" points="0,-12 13,-6.5 0,-1 -13,-6.5" stroke-width="1" />
     </g>
     <text x="60" y="32" class="font-sans heading-tight text-primary" font-size="15" font-weight="700">Desarrollo Full Stack</text>
     <rect x="292" y="18" width="78" height="20" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
