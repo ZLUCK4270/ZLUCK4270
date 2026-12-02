@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="100%" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Luciano Acuña (@ZLUCK4270) — Ingeniería de Software e IA | Full Stack Developer</title>
+  <desc id="hero-desc">Banner Cyber-Tech animado con ondas, partículas, bordes luminosos y consola con texto en efecto typing para el perfil de GitHub de Luciano Acuña.</desc>
+
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="55%" stop-color="#0C1B2E" />
+      <stop offset="100%" stop-color="#0F2942" />
+    </linearGradient>
+
+    <radialGradient id="coreGlow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#0F2942" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="borderTrace" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.15" />
+    </linearGradient>
+
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0F2942" stop-opacity="0.65" />
+    </linearGradient>
+
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.14" />
+      <stop offset="50%" stop-color="#0F2942" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.14" />
+    </linearGradient>
+
+    <pattern id="cyberGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00D4FF" stroke-width="0.6" stroke-opacity="0.08" />
+    </pattern>
+
+    <filter id="cyanSoftGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="836" height="296" rx="18" />
+    </clipPath>
+
+    <clipPath id="typeClip1">
+      <rect class="clip-r1" x="148" y="198" width="540" height="30" />
+    </clipPath>
+    <clipPath id="typeClip2">
+      <rect class="clip-r2" x="148" y="198" width="540" height="30" />
+    </clipPath>
+    <clipPath id="typeClip3">
+      <rect class="clip-r3" x="148" y="198" width="540" height="30" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .font-ui {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @keyframes borderTravel {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -2256; }
+    }
+
+    @keyframes waveShiftA {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-90px); }
+    }
+
+    @keyframes waveShiftB {
+      0%, 100% { transform: translateX(-70px); }
+      50% { transform: translateX(10px); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(-10px); opacity: 0.9; }
+    }
+
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px); opacity: 0.25; }
+      50% { transform: translateY(8px); opacity: 0.8; }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes scanLine {
+      0% { transform: translateX(-220px); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateX(840px); opacity: 0; }
+    }
+
+    @keyframes line1Show {
+      0%, 2% { opacity: 1; }
+      30% { opacity: 1; }
+      33.33%, 100% { opacity: 0; }
+    }
+    @keyframes line2Show {
+      0%, 33.33% { opacity: 0; }
+      35%, 63% { opacity: 1; }
+      66.66%, 100% { opacity: 0; }
+    }
+    @keyframes line3Show {
+      0%, 66.66% { opacity: 0; }
+      68%, 96% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes reveal1 {
+      0% { transform: translateX(-540px); }
+      14%, 33.33% { transform: translateX(0px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes reveal2 {
+      0%, 33.33% { transform: translateX(-540px); }
+      48%, 66.66% { transform: translateX(0px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes reveal3 {
+      0%, 66.66% { transform: translateX(-540px); }
+      81%, 100% { transform: translateX(0px); }
+    }
+
+    .border-runner {
+      stroke-dasharray: 240 2016;
+      animation: borderTravel 8s linear infinite;
+    }
+    .wave-a {
+      animation: waveShiftA 9s ease-in-out infinite;
+    }
+    .wave-b {
+      animation: waveShiftB 12s ease-in-out infinite;
+    }
+    .p-a { animation: floatSlow 4.5s ease-in-out infinite; }
+    .p-b { animation: floatAlt 5.5s ease-in-out infinite 0.8s; }
+    .p-c { animation: floatSlow 6.2s ease-in-out infinite 1.4s; }
+    .p-d { animation: floatAlt 4.8s ease-in-out infinite 2.1s; }
+    .pulse { animation: pulseDot 2s ease-in-out infinite; }
+    .cursor { animation: cursorBlink 0.9s step-end infinite; }
+    .scanner { animation: scanLine 5.5s ease-in-out infinite; }
+
+    .t-line-1 { animation: line1Show 12s linear infinite; }
+    .t-line-2 { animation: line2Show 12s linear infinite; opacity: 0; }
+    .t-line-3 { animation: line3Show 12s linear infinite; opacity: 0; }
+
+    .clip-r1 { animation: reveal1 12s steps(44, end) infinite; }
+    .clip-r2 { animation: reveal2 12s steps(40, end) infinite; }
+    .clip-r3 { animation: reveal3 12s steps(48, end) infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .border-runner, .wave-a, .wave-b, .p-a, .p-b, .p-c, .p-d, .pulse, .cursor, .scanner,
+      .t-line-1, .t-line-2, .t-line-3, .clip-r1, .clip-r2, .clip-r3 {
+        animation: none !important;
+      }
+      .t-line-1 { opacity: 1 !important; }
+      .t-line-2, .t-line-3 { opacity: 0 !important; }
+      .clip-r1 { transform: translateX(0px) !important; }
+    }
+  </style>
+
+  <!-- Main Surface & Clipped Background Layers -->
+  <g clip-path="url(#cardClip)">
+    <rect x="2" y="2" width="836" height="296" rx="18" fill="url(#heroBg)" />
+    <rect x="2" y="2" width="836" height="296" fill="url(#cyberGrid)" />
+    <rect x="2" y="2" width="836" height="296" fill="url(#coreGlow)" />
+
+    <!-- Animated Cyber Waves -->
+    <path class="wave-a" d="M 0 245 C 160 220, 310 272, 470 242 C 630 212, 780 265, 960 236 L 960 310 L 0 310 Z" fill="url(#waveGrad1)" />
+    <path class="wave-b" d="M 0 258 C 190 282, 340 230, 520 262 C 680 288, 820 236, 980 260 L 980 310 L 0 310 Z" fill="url(#waveGrad2)" />
+
+    <!-- Top Light Sweep -->
+    <rect class="scanner" x="0" y="2" width="220" height="2" fill="url(#borderTrace)" />
+
+    <!-- Floating Ambient Particles -->
+    <g fill="#00D4FF" filter="url(#cyanSoftGlow)">
+      <circle class="p-a" cx="76" cy="86" r="2.2" />
+      <circle class="p-b" cx="138" cy="142" r="1.6" />
+      <circle class="p-c" cx="718" cy="82" r="2.4" />
+      <circle class="p-d" cx="772" cy="148" r="1.8" />
+      <circle class="p-a" cx="655" cy="54" r="1.4" />
+      <circle class="p-b" cx="212" cy="64" r="1.5" />
+      <circle class="p-c" cx="792" cy="212" r="2" />
+      <circle class="p-d" cx="54" cy="204" r="1.8" />
+    </g>
+  </g>
+
+  <!-- Static + Animated Border -->
+  <rect x="2" y="2" width="836" height="296" rx="18" fill="none" stroke="#0F2942" stroke-width="1.5" />
+  <rect class="border-runner" x="2" y="2" width="836" height="296" rx="18" fill="none" stroke="#00D4FF" stroke-width="1.8" stroke-linecap="round" filter="url(#cyanSoftGlow)" />
+
+  <!-- Corner HUD Brackets -->
+  <path d="M 22 14 L 14 14 L 14 26 M 818 14 L 826 14 L 826 26 M 14 274 L 14 286 L 22 286 M 826 274 L 826 286 L 818 286" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.7" stroke-linecap="round" />
+
+  <!-- Top Telemetry Bar -->
+  <g>
+    <rect x="36" y="24" width="272" height="26" rx="13" fill="#0D1117" fill-opacity="0.75" stroke="#0F2942" stroke-width="1" />
+    <circle class="pulse" cx="52" cy="37" r="4" fill="#3FB950" />
+    <text x="64" y="41" class="font-mono" font-size="11" font-weight="600" fill="#8B949E" letter-spacing="0.8">SYSTEM.ONLINE // LIMA, PE · SENATI</text>
+
+    <rect x="652" y="24" width="152" height="26" rx="13" fill="#0F2942" fill-opacity="0.75" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="1" />
+    <text x="728" y="41" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="#00D4FF" letter-spacing="1">[ AI · FULL STACK ]</text>
+  </g>
+
+  <!-- Main Identity -->
+  <text x="420" y="118" text-anchor="middle" class="font-ui" font-size="48" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5" filter="url(#cyanSoftGlow)">Luciano Acuña</text>
+  <text x="420" y="152" text-anchor="middle" class="font-ui" font-size="16" font-weight="500" fill="#8B949E">
+    <tspan fill="#00D4FF" font-weight="700">@ZLUCK4270</tspan>
+    <tspan fill="#8B949E">  ·  Ingeniería de Software e IA | Full Stack Developer</tspan>
+  </text>
+
+  <!-- Subtle Divider -->
+  <line x1="250" y1="172" x2="590" y2="172" stroke="#00D4FF" stroke-opacity="0.28" stroke-width="1" />
+
+  <!-- Terminal Typing Pill -->
+  <g>
+    <rect x="92" y="188" width="656" height="46" rx="11" fill="#0A1018" fill-opacity="0.9" stroke="#00D4FF" stroke-opacity="0.42" stroke-width="1.2" />
+    <rect x="106" y="201" width="28" height="20" rx="5" fill="#0F2942" />
+    <text x="120" y="215" text-anchor="middle" class="font-mono" font-size="12" font-weight="700" fill="#00D4FF">&gt;_</text>
+
+    <g class="t-line-1" clip-path="url(#typeClip1)">
+      <text x="148" y="216" class="font-mono" font-size="14.5" font-weight="600" fill="#FFFFFF">Ingeniería de Software con Inteligencia Artificial</text>
+    </g>
+    <g class="t-line-2" clip-path="url(#typeClip2)">
+      <text x="148" y="216" class="font-mono" font-size="14.5" font-weight="600" fill="#FFFFFF">Desarrollador Full Stack &amp; Analista de Datos</text>
+    </g>
+    <g class="t-line-3" clip-path="url(#typeClip3)">
+      <text x="148" y="216" class="font-mono" font-size="14.5" font-weight="600" fill="#FFFFFF">Construyendo arquitecturas escalables y sistemas RAG</text>
+    </g>
+
+    <rect class="cursor" x="720" y="202" width="9" height="18" rx="2" fill="#00D4FF" />
+  </g>
+</svg>

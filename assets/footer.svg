@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 140" width="100%" role="img" aria-labelledby="footer-title footer-desc">
+  <title id="footer-title">Footer — Luciano Acuña (@ZLUCK4270)</title>
+  <desc id="footer-desc">Pie de perfil Cyber-Tech animado con ondas cyan y disponibilidad para colaborar en ingeniería de software, IA aplicada y hackathons.</desc>
+
+  <defs>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#0F2942" />
+    </linearGradient>
+
+    <linearGradient id="footerWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.12" />
+      <stop offset="50%" stop-color="#0F2942" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.12" />
+    </linearGradient>
+
+    <linearGradient id="footerWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0F2942" stop-opacity="0.8" />
+    </linearGradient>
+
+    <linearGradient id="horizonGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.08" />
+    </linearGradient>
+
+    <clipPath id="footerClip">
+      <rect x="2" y="2" width="836" height="136" rx="16" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .font-ui {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @keyframes fWaveA {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-80px); }
+    }
+    @keyframes fWaveB {
+      0%, 100% { transform: translateX(-65px); }
+      50% { transform: translateX(15px); }
+    }
+    @keyframes fPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .fw-a { animation: fWaveA 10s ease-in-out infinite; }
+    .fw-b { animation: fWaveB 13s ease-in-out infinite; }
+    .fp { animation: fPulse 2.4s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fw-a, .fw-b, .fp { animation: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#footerClip)">
+    <rect x="2" y="2" width="836" height="136" rx="16" fill="url(#footerBg)" />
+    <path class="fw-a" d="M 0 86 C 180 62, 340 112, 520 84 C 680 60, 820 104, 980 82 L 980 150 L 0 150 Z" fill="url(#footerWave1)" />
+    <path class="fw-b" d="M 0 98 C 190 120, 350 72, 540 100 C 710 122, 840 78, 980 98 L 980 150 L 0 150 Z" fill="url(#footerWave2)" />
+  </g>
+
+  <rect x="2" y="2" width="836" height="136" rx="16" fill="none" stroke="#0F2942" stroke-width="1.5" />
+
+  <!-- Horizon Accent Line -->
+  <line x1="120" y1="24" x2="720" y2="24" stroke="url(#horizonGlow)" stroke-width="1.5" />
+  <circle class="fp" cx="120" cy="24" r="3" fill="#00D4FF" />
+  <circle class="fp" cx="720" cy="24" r="3" fill="#00D4FF" />
+
+  <!-- Text -->
+  <text x="420" y="62" text-anchor="middle" class="font-ui" font-size="14.5" font-weight="600" fill="#FFFFFF">Abierto a colaborar en proyectos de ingeniería de software, Inteligencia Artificial aplicada y hackathons.</text>
+  <text x="420" y="96" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#00D4FF" letter-spacing="1.4">DESIGNED &amp; ENGINEERED BY LUCIANO ACUÑA · @ZLUCK4270</text>
+</svg>

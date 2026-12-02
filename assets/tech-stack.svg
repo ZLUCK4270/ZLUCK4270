@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="100%" role="img" aria-labelledby="stack-title stack-desc">
+  <title id="stack-title">Tech Stack — Luciano Acuña</title>
+  <desc id="stack-desc">Panel Cyber-Tech animado con trazos de circuito y el ecosistema tecnológico de Luciano Acuña: Lenguajes, Frontend &amp; UI, Backend &amp; Datos y Herramientas &amp; Cloud.</desc>
+
+  <defs>
+    <linearGradient id="stackBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#0B1929" />
+    </linearGradient>
+
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F2942" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0.94" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-ui {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @keyframes circuitFlow {
+      0% { stroke-dashoffset: 120; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .trace {
+      stroke-dasharray: 12 18;
+      animation: circuitFlow 2.6s linear infinite;
+    }
+    .led-1 { animation: ledPulse 2.4s ease-in-out infinite; }
+    .led-2 { animation: ledPulse 2.4s ease-in-out infinite 0.6s; }
+    .led-3 { animation: ledPulse 2.4s ease-in-out infinite 1.2s; }
+    .led-4 { animation: ledPulse 2.4s ease-in-out infinite 1.8s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trace, .led-1, .led-2, .led-3, .led-4 {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Container -->
+  <rect x="2" y="2" width="836" height="356" rx="16" fill="url(#stackBg)" stroke="#0F2942" stroke-width="1.5" />
+
+  <!-- Header -->
+  <circle class="led-1" cx="30" cy="28" r="4" fill="#00D4FF" />
+  <text x="44" y="32" class="font-mono" font-size="12" font-weight="700" fill="#00D4FF" letter-spacing="1.2">// 02 · TECH STACK</text>
+  <text x="812" y="32" text-anchor="end" class="font-mono" font-size="11" fill="#8B949E">ECOSISTEMA TÉCNICO · 21 TECNOLOGÍAS</text>
+  <line x1="24" y1="45" x2="816" y2="45" stroke="#0F2942" stroke-width="1" />
+
+  <!-- Connecting Circuit Traces between 2x2 panels -->
+  <g fill="none" stroke-width="1.5">
+    <path d="M 410 122 H 430 M 410 264 H 430 M 217 190 V 206 M 623 190 V 206" stroke="#0F2942" />
+    <path class="trace" d="M 410 122 H 430 M 410 264 H 430 M 217 190 V 206 M 623 190 V 206" stroke="#00D4FF" stroke-opacity="0.85" />
+    <circle cx="420" cy="198" r="6" fill="#0D1117" stroke="#00D4FF" stroke-width="1.5" />
+    <circle class="led-2" cx="420" cy="198" r="2.5" fill="#00D4FF" />
+  </g>
+
+  <!-- Panel 1: Lenguajes -->
+  <g transform="translate(24, 60)">
+    <rect width="386" height="130" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
+    <circle class="led-1" cx="20" cy="24" r="3.5" fill="#00D4FF" />
+    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">LENGUAJES</text>
+    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">CORE</text>
+    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
+
+    <!-- Chips (4) -->
+    <g transform="translate(16, 56)">
+      <rect width="112" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="14" r="3.5" fill="#3178C6" />
+      <text x="25" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">TypeScript</text>
+
+      <rect x="122" y="0" width="112" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="136" cy="14" r="3.5" fill="#F7DF1E" />
+      <text x="147" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">JavaScript</text>
+
+      <rect x="244" y="0" width="96" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="258" cy="14" r="3.5" fill="#3776AB" />
+      <text x="269" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Python</text>
+
+      <rect x="0" y="38" width="84" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="52" r="3.5" fill="#00D4FF" />
+      <text x="25" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">SQL</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: Frontend & UI -->
+  <g transform="translate(430, 60)">
+    <rect width="386" height="130" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
+    <circle class="led-2" cx="20" cy="24" r="3.5" fill="#00D4FF" />
+    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">FRONTEND &amp; UI</text>
+    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">INTERFACE</text>
+    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
+
+    <!-- Chips (5) -->
+    <g transform="translate(16, 56)">
+      <rect width="92" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="14" r="3.5" fill="#61DAFB" />
+      <text x="25" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">React</text>
+
+      <rect x="102" y="0" width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="116" cy="14" r="3.5" fill="#FFFFFF" />
+      <text x="127" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Next.js</text>
+
+      <rect x="210" y="0" width="128" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="224" cy="14" r="3.5" fill="#06B6D4" />
+      <text x="235" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Tailwind CSS</text>
+
+      <rect x="0" y="38" width="96" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="52" r="3.5" fill="#E34F26" />
+      <text x="25" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">HTML5</text>
+
+      <rect x="106" y="38" width="88" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="120" cy="52" r="3.5" fill="#1572B6" />
+      <text x="131" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">CSS3</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: Backend & Datos -->
+  <g transform="translate(24, 206)">
+    <rect width="386" height="134" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
+    <circle class="led-3" cx="20" cy="24" r="3.5" fill="#00D4FF" />
+    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">BACKEND &amp; DATOS</text>
+    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">APIS · VECTOR DB</text>
+    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
+
+    <!-- Chips (7) -->
+    <g transform="translate(16, 54)">
+      <rect width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="14" r="3.5" fill="#339933" />
+      <text x="25" y="18.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">Node.js</text>
+
+      <rect x="106" y="0" width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="120" cy="14" r="3.5" fill="#009688" />
+      <text x="131" y="18.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">FastAPI</text>
+
+      <rect x="212" y="0" width="118" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="226" cy="14" r="3.5" fill="#4169E1" />
+      <text x="237" y="18.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">PostgreSQL</text>
+
+      <rect x="0" y="38" width="84" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="52" r="3.5" fill="#4479A1" />
+      <text x="25" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">MySQL</text>
+
+      <rect x="92" y="38" width="86" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="106" cy="52" r="3.5" fill="#00D4FF" />
+      <text x="117" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">SQLite</text>
+
+      <rect x="186" y="38" width="102" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="200" cy="52" r="3.5" fill="#3ECF8E" />
+      <text x="211" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">Supabase</text>
+
+      <rect x="296" y="38" width="74" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="309" cy="52" r="3.5" fill="#DC244C" />
+      <text x="319" y="56.5" class="font-ui" font-size="12" font-weight="600" fill="#FFFFFF">Qdrant</text>
+    </g>
+  </g>
+
+  <!-- Panel 4: Herramientas & Cloud -->
+  <g transform="translate(430, 206)">
+    <rect width="386" height="134" rx="12" fill="url(#panelBg)" stroke="#00D4FF" stroke-opacity="0.32" stroke-width="1.2" />
+    <circle class="led-4" cx="20" cy="24" r="3.5" fill="#00D4FF" />
+    <text x="32" y="28" class="font-mono" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">HERRAMIENTAS &amp; CLOUD</text>
+    <text x="368" y="28" text-anchor="end" class="font-mono" font-size="10.5" fill="#8B949E">DEVOPS</text>
+    <line x1="16" y1="42" x2="370" y2="42" stroke="#0F2942" stroke-width="1" />
+
+    <!-- Chips (5) -->
+    <g transform="translate(16, 54)">
+      <rect width="96" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="14" r="3.5" fill="#2496ED" />
+      <text x="25" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Docker</text>
+
+      <rect x="106" y="0" width="78" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="120" cy="14" r="3.5" fill="#F05032" />
+      <text x="131" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Git</text>
+
+      <rect x="194" y="0" width="98" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="208" cy="14" r="3.5" fill="#FFFFFF" />
+      <text x="219" y="18.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">GitHub</text>
+
+      <rect x="0" y="38" width="94" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="14" cy="52" r="3.5" fill="#FFFFFF" />
+      <text x="25" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Vercel</text>
+
+      <rect x="104" y="38" width="88" height="28" rx="7" fill="#0D1117" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="1" />
+      <circle cx="118" cy="52" r="3.5" fill="#FCC624" />
+      <text x="129" y="56.5" class="font-ui" font-size="12.5" font-weight="600" fill="#FFFFFF">Linux</text>
+    </g>
+  </g>
+</svg>

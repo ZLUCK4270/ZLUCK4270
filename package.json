@@ -1,0 +1,14 @@
+{
+  "name": "zluck4270-profile",
+  "version": "1.0.0",
+  "description": "Automated animated Cyber-Tech GitHub profile for ZLUCK4270",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "generate:stats": "node scripts/generate-stats.js",
+    "generate:stats:dry": "node scripts/generate-stats.js --dry-run"
+  }
+}
