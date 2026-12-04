@@ -127,7 +127,7 @@
   <g transform="translate(8, 146)">
     <rect width="196" height="88" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
     <text x="16" y="29" class="font-sans text-secondary" font-size="12" font-weight="500">Contribuciones (1a)</text>
-    <text x="16" y="67" class="font-mono text-primary" font-size="28" font-weight="700">166</text>
+    <text x="16" y="67" class="font-mono text-primary" font-size="28" font-weight="700">167</text>
     <g class="mini-cube-3" transform="translate(170, 25)">
       <polygon points="0,-5 6,-2 0,1 -6,-2" class="bg-hover stroke-strong" stroke-width="1" />
       <polygon points="-6,-2 0,1 0,7 -6,4" class="bg-elevated stroke-strong" stroke-width="1" />
@@ -154,7 +154,7 @@
     <g transform="translate(20, 44)">
       <circle cx="5" cy="7" r="3.2" class="lang-rank-1" />
       <text x="16" y="10.5" class="font-sans text-primary" font-size="12" font-weight="600">TypeScript</text>
-      <text x="364" y="10.5" text-anchor="end" class="font-mono text-accent" font-size="11" font-weight="600">45.1%</text>
+      <text x="364" y="10.5" text-anchor="end" class="font-mono text-accent" font-size="11" font-weight="600">45.0%</text>
       <rect x="0" y="15" width="364" height="6" rx="3" class="bg-recessed stroke-subtle" stroke-width="0.8" />
       <g transform="translate(0, 15)">
         <rect class="bar-fill bar-1 lang-rank-1" x="0" y="0" width="164" height="6" rx="3" />
@@ -172,10 +172,10 @@
     <g transform="translate(20, 100)">
       <circle cx="5" cy="7" r="3.2" class="lang-rank-3" />
       <text x="16" y="10.5" class="font-sans text-primary" font-size="12" font-weight="600">JavaScript</text>
-      <text x="364" y="10.5" text-anchor="end" class="font-mono text-secondary" font-size="11" font-weight="600">11.5%</text>
+      <text x="364" y="10.5" text-anchor="end" class="font-mono text-secondary" font-size="11" font-weight="600">11.7%</text>
       <rect x="0" y="15" width="364" height="6" rx="3" class="bg-recessed stroke-subtle" stroke-width="0.8" />
       <g transform="translate(0, 15)">
-        <rect class="bar-fill bar-3 lang-rank-3" x="0" y="0" width="42" height="6" rx="3" />
+        <rect class="bar-fill bar-3 lang-rank-3" x="0" y="0" width="43" height="6" rx="3" />
       </g>
     </g>
     <g transform="translate(20, 128)">
@@ -201,5 +201,5 @@
   <!-- Bottom Metadata Strip -->
   <line x1="8" y1="250" x2="832" y2="250" class="stroke-subtle" stroke-width="1" />
   <text x="8" y="269" class="font-mono text-muted" font-size="11">Fuente: GitHub GraphQL API · @ZLUCK4270</text>
-  <text x="832" y="269" text-anchor="end" class="font-mono text-secondary" font-size="11">Actualizado: 2026-12-03</text>
+  <text x="832" y="269" text-anchor="end" class="font-mono text-secondary" font-size="11">Actualizado: 2026-12-04</text>
 </svg>
