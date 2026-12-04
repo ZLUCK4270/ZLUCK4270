@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 326" width="100%" role="img" aria-labelledby="stack-title stack-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="100%" role="img" aria-labelledby="stack-title stack-desc">
   <title id="stack-title">Stack técnico — Luciano Acuña</title>
   <desc id="stack-desc">Ecosistema tecnológico transparente organizado en Lenguajes, Frontend &amp; UI, Backend &amp; Datos y Herramientas &amp; Cloud.</desc>
+
+  <defs>
+    <clipPath id="stackDragonClip">
+      <rect x="0" y="320" width="840" height="48" />
+    </clipPath>
+  </defs>
 
   <style>
     :root {
@@ -51,6 +57,35 @@
     .text-accent { fill: var(--accent-primary); }
     .text-on-accent { fill: var(--accent-foreground); }
 
+    @keyframes wingFlapA {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(20deg); }
+    }
+    @keyframes wingFlapB {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(24deg); }
+    }
+    @keyframes tailWave {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(9deg); }
+    }
+    @keyframes dragonBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes emberTrail {
+      0% { transform: translate(0px, 0px); opacity: 0.9; }
+      100% { transform: translate(-18px, 5px); opacity: 0; }
+    }
+
+    .dragon-bob { animation: dragonBob 1.1s ease-in-out infinite; }
+    .dragon-wing-a { animation: wingFlapA 0.56s ease-in-out infinite; }
+    .dragon-wing-b { animation: wingFlapB 0.56s ease-in-out infinite 0.08s; }
+    .dragon-tail { animation: tailWave 0.95s ease-in-out infinite; }
+    .ember-1 { animation: emberTrail 0.9s ease-out infinite; }
+    .ember-2 { animation: emberTrail 0.9s ease-out infinite 0.3s; }
+    .ember-3 { animation: emberTrail 0.9s ease-out infinite 0.6s; }
+
     @keyframes axisSignal {
       0% { stroke-dashoffset: 100; }
       100% { stroke-dashoffset: 0; }
@@ -59,16 +94,28 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
     }
+    @keyframes dragonStack {
+      0%, 33.9% { transform: translate(950px, 348px); opacity: 0; }
+      36% { opacity: 1; }
+      51% { transform: translate(420px, 345px); opacity: 1; }
+      65% { opacity: 1; }
+      68%, 100% { transform: translate(-110px, 348px); opacity: 0; }
+    }
     .signal-line { stroke-dasharray: 10 22; animation: axisSignal 4.5s linear infinite; }
     .hub { animation: hubRest 5.4s ease-in-out infinite; }
+    .dragon-flight-2 { animation: dragonStack 18s linear infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .signal-line, .hub { animation: none !important; }
+      .signal-line, .hub, .dragon-flight-2, .dragon-bob,
+      .dragon-wing-a, .dragon-wing-b, .dragon-tail, .ember-1, .ember-2, .ember-3 {
+        animation: none !important;
+      }
+      .dragon-flight-2 { opacity: 0 !important; }
     }
   </style>
 
   <!-- Transparent Canvas -->
-  <rect x="0" y="0" width="840" height="326" class="bg-canvas" />
+  <rect x="0" y="0" width="840" height="368" class="bg-canvas" />
 
   <!-- Editorial Header -->
   <text x="8" y="22" class="font-mono text-accent" font-size="12" font-weight="700">02</text>
@@ -168,6 +215,54 @@
       <text x="38" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Vercel</text>
       <rect x="84" y="36" width="72" height="28" rx="4" class="bg-elevated stroke-subtle" stroke-width="1" />
       <text x="120" y="54" text-anchor="middle" class="font-sans text-primary" font-size="12.5" font-weight="500">Linux</text>
+    </g>
+  </g>
+
+  <!-- Dedicated Dragon Patrol Corridor (Phase 2: 34% -> 68%, right to left) -->
+  <line x1="8" y1="352" x2="832" y2="352" class="stroke-subtle" stroke-width="1" stroke-dasharray="3 6" />
+  <g clip-path="url(#stackDragonClip)">
+    <g class="dragon-flight-2">
+      <g transform="scale(-1, 1)">
+      <g class="dragon-bob">
+        <!-- Trailing Ember Sparks -->
+        <circle class="ember-1 fill-accent" cx="-36" cy="2" r="1.8" />
+        <circle class="ember-2 fill-accent" cx="-42" cy="-2" r="1.3" />
+        <circle class="ember-3 fill-accent" cx="-38" cy="6" r="1.2" />
+
+        <!-- Back Wing -->
+        <g transform="translate(-1, -4)">
+          <g class="dragon-wing-b">
+            <path d="M 0 0 L -14 -20 L -2 -16 L 6 -21 L 8 -4 Z" class="bg-recessed stroke-strong" stroke-width="1" stroke-linejoin="round" />
+          </g>
+        </g>
+
+        <!-- Articulated Waving Tail -->
+        <g transform="translate(-12, 2)">
+          <g class="dragon-tail">
+            <path d="M 0 0 Q -12 5 -22 -2 L -27 -5 L -22 1 Q -11 8 0 4 Z" class="bg-elevated stroke-strong" stroke-width="1" stroke-linejoin="round" />
+            <polygon points="-24,-3 -29,-6 -24,0" class="fill-accent" />
+          </g>
+        </g>
+
+        <!-- Dragon Torso & Dorsal Crest -->
+        <path d="M -14 2 Q -2 -5 12 0 Q 19 2 24 -5 L 28 -4 Q 23 5 12 6 Q -2 8 -14 4 Z" class="bg-elevated stroke-strong" stroke-width="1.1" stroke-linejoin="round" />
+        <path d="M -8 -2 L -5 -6 L -2 -2 L 1 -6 L 4 -2 L 8 -5 L 10 -1" fill="none" class="stroke-accent" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Horned Head & Terracotta Eye -->
+        <g transform="translate(24, -6)">
+          <path d="M -4 2 L 2 -4 L 13 -1 L 16 3 L 7 5 L -2 5 Z" class="bg-hover stroke-strong" stroke-width="1.1" stroke-linejoin="round" />
+          <path d="M 1 -3 L -6 -9 L 4 -4 M 3 -3 L -2 -8" fill="none" class="stroke-accent" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="9" cy="0.5" r="1.5" class="fill-accent" />
+        </g>
+
+        <!-- Front Articulated Wing -->
+        <g transform="translate(2, -1)">
+          <g class="dragon-wing-a">
+            <path d="M 0 0 L -16 -24 L -4 -18 L 4 -25 L 9 -14 L 10 -2 Z" class="bg-elevated stroke-accent" stroke-width="1.1" stroke-linejoin="round" />
+            <path d="M -1 -1 L -12 -18 M 1 -1 L 3 -19" fill="none" class="stroke-strong" stroke-width="0.9" />
+          </g>
+        </g>
+      </g></g>
     </g>
   </g>
 </svg>
