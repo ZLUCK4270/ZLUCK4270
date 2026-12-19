@@ -127,7 +127,7 @@
   <g transform="translate(8, 146)">
     <rect width="196" height="88" rx="8" class="bg-surface stroke-subtle" stroke-width="1" />
     <text x="16" y="29" class="font-sans text-secondary" font-size="12" font-weight="500">Contribuciones (1a)</text>
-    <text x="16" y="67" class="font-mono text-primary" font-size="28" font-weight="700">197</text>
+    <text x="16" y="67" class="font-mono text-primary" font-size="28" font-weight="700">196</text>
     <g class="mini-cube-3" transform="translate(170, 25)">
       <polygon points="0,-5 6,-2 0,1 -6,-2" class="bg-hover stroke-strong" stroke-width="1" />
       <polygon points="-6,-2 0,1 0,7 -6,4" class="bg-elevated stroke-strong" stroke-width="1" />
